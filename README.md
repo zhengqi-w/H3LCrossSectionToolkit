@@ -6,6 +6,26 @@ gets its own XGBoost model, ROOT working-point scan and ROOT DSCB + background f
 The project vendors the calibrated AO2D readers, single-model training functions and
 RooFit kernels; production never invokes the H3L workflow dispatcher or writes native pt_ct configs.
 
+## Direct HyperDir scan on alipap1
+
+The development checkout is `~/HyperAnalysis/H3LCrossSectionToolkit`.
+`~/alice/task/phy/HyperAna/H3LCrossSectionToolkit` on **the same host** is a compatibility link.
+For the frozen LHC25 both-charge measurement, use the [direct scan](DIRECT.md) to
+read the 32 weighted transport ROOT files and forward-fold their endpoint ratios;
+it is an alternative to the nominal integrated-hazard model below, not a second correction.
+
+```bash
+cd ~/HyperAnalysis/H3LCrossSectionToolkit
+bash run_direct_lhc25.sh coarse
+bash run_direct_lhc25.sh material
+```
+
+Each command requires fresh per-variant output names under
+`$H3L_ANALYSIS_HOME/Work/CrossSection25DirectTemplates` (override with `DIRECT_OUT`).
+The frozen training, mass fits and input AO2Ds are not modified. The PDF distinguishes
+the observed fit, transport holdouts, 1x expected sensitivity and the effect of
+keeping relative radial yields. Do not interpret the 1x Asimov center as a Data result.
+
 ## Run
 
 Use a conda environment with ROOT/RooFit, hipe4ml, XGBoost, uproot, pandas,

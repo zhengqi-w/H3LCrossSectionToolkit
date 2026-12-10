@@ -174,18 +174,21 @@ def measure(layout, c, cfg, R, wp):
     )
 
 
-def response(layout, c, cfg, wp):
+def post_wp_mc(layout, c, cfg, wp, *, replay_data=True):
+    """Apply this reconstructed cell's frozen model and threshold to its MC rows."""
     from hipe4ml.model_handler import ModelHandler
 
     path = layout.models / f"Model_BDT_{c['key']}.pkl"
     mdl = ModelHandler()
     mdl.load_model_handler(str(path))
-    d = frame(layout.sample(c, "data"), "data").iloc[:300]
-    if not np.allclose(mdl.predict(d, output_margin=True), d.model_output, atol=1e-5):
-        raise ValueError("Data score replay mismatch")
+    if replay_data:
+        d = frame(layout.sample(c, "data"), "data").iloc[:300]
+        if not np.allclose(
+            mdl.predict(d, output_margin=True), d.model_output, atol=1e-5
+        ):
+            raise ValueError("Data score replay mismatch")
     m = frame(layout.sample(c, "mc"), "mc")
     p = cfg["mass"]
-    s = cfg["scan"]
     m = m.loc[
         m[FLAGS].astype(bool).all(axis=1)
         & m.fMassH3L.between(p["mass_min"], p["mass_max"])
@@ -194,6 +197,12 @@ def response(layout, c, cfg, wp):
     m = m.loc[mdl.predict(m, output_margin=True) > wp["score"]]
     if m.empty:
         raise ValueError("Empty post-WP response")
+    return m, pre, digest(path)
+
+
+def response(layout, c, cfg, wp):
+    m, pre, model_sha = post_wp_mc(layout, c, cfg, wp)
+    s = cfg["scan"]
     q = (m.fGenPt.to_numpy() < 0).astype(int)
     pt, eta, r, ct = [
         m[x].to_numpy(float) for x in ("fAbsGenPt", "fGenEta", "fGenDecRad", "fGenCt")
@@ -217,5 +226,5 @@ def response(layout, c, cfg, wp):
         optical = exposure(h, q, pt, eta, r)
     np.savez_compressed(layout.transport(c), ct=ct, h=optical, period=period)
     return dict(
-        pre_mc=pre, post_mc=len(m), replay_eff=len(m) / pre, model_sha256=digest(path)
+        pre_mc=pre, post_mc=len(m), replay_eff=len(m) / pre, model_sha256=model_sha
     )
