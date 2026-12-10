@@ -12,11 +12,12 @@ import numpy as np
 def combine(work,output):
     charges,stats,scans=[],[],[]
     for base in work:
-        conf=json.loads((base/'cross_section_config.json').read_text())
-        meta=json.loads((base/'joint_scan/summary.json').read_text())
+        conf=json.loads((base/'preparation/run.json').read_text())['config']
+        scan_dir=base/'work/Scan'
+        meta=json.loads((scan_dir/'summary.json').read_text())
         charges.append(meta['charge'])
         stats.append((conf['scan'],conf['datasets'],meta['periods'],meta['events'],meta['generated']))
-        with np.load(base/'joint_scan/scan.npz') as a:
+        with np.load(scan_dir/'scan.npz') as a:
             scans.append({k:a[k] for k in ('tau_ps','fraction','chi2','asimov')})
     if sorted(charges)!=['antimatter','matter'] or stats[0]!=stats[1]: raise ValueError('Expected matched periods, input calibration and disjoint charge runs')
     a,b=scans

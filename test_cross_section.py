@@ -11,9 +11,31 @@ import yaml
 from CodeSpace.CrossSection.pipeline import expand_grid, load_config, make_native, planned_cells
 from CodeSpace.CrossSection.response import axis, exposure, fold, profile, wp_table
 from CodeSpace.CrossSection.yields import extract
+from CodeSpace.CrossSection.grid3d.layout import Layout,cells,settings
+from CodeSpace.CrossSection.grid3d.prepare import count
 
 
 class WorkflowTest(unittest.TestCase):
+    def test_3d_identity_and_charge(self):
+        os.environ.setdefault('HYPER_INPUTS','/inputs')
+        os.environ.setdefault('CROSS_SECTION_HAZARD','/calibration/hazard.npz')
+        path=Path(__file__).parent/'configs/lhc25_fine.yaml'
+        cfg=settings(path); planned=list(cells(cfg)); layout=Layout('/production')
+        self.assertEqual(len({r['key'] for r in planned}),480)
+        r=planned[74]
+        self.assertEqual(layout.sample(r,'mc').parent,layout.pre/'SnapshotsData')
+        self.assertIn('R_1.5_2.1_pt_4_5_ct_1_2.6',r['key'])
+        self.assertNotEqual(r['key'],list(cells(settings(path,charge='antimatter')))[74]['key'])
+        self.assertNotIn('shard',r)
+        import uproot
+        with tempfile.TemporaryDirectory() as tmp:
+            f=Path(tmp)/'isolate.root'
+            with uproot.recreate(f) as tree:
+                tree['O2hypcands']={k:np.array(v) for k,v in dict(fMassH3L=[2.90,2.99],
+                    fDecRad=[1.8,1.7],fPt=[4.1,4.2],fCt=[1.5,1.8],fIsMatter=[True,False]).items()}
+            self.assertEqual(count(f,'data',r,[2.95,3.02],'both'),1)
+            with self.assertRaisesRegex(ValueError,'charge'): count(f,'data',r,[2.95,3.02],'matter')
+            with self.assertRaisesRegex(ValueError,'fCt'): count(f,'data',dict(r,ct_lo=1.5),[2.95,3.02],'both')
     def test_routing(self):
         os.environ.setdefault('HYPER_INPUTS','/inputs')
         os.environ.setdefault('CROSS_SECTION_HAZARD','/calibration/hazard.npz')

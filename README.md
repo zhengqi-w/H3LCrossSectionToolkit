@@ -1,43 +1,57 @@
 # H3L Cross Section Toolkit
 
-Each row of the reconstructed **(pT, decay radius, ct)** grid is a separate signal extraction. An R slice has its own native working directory; the native pt_ct runner then trains an independent Python BDT, optimizes a ROOT working point and performs a ROOT DSCB + background mass fit for every (pT,ct) in that slice. Models, score cuts and yields are never shared across slices. The scan uses the extended full-fit-range signal count, not a 3-sigma candidate count.
+The production entry point is `cross_section.py`. Its analysis key is a reconstructed
+**(radius, pT, ct)** cell, not a 2-D mode or a working directory. Each eligible cell
+gets its own XGBoost model, ROOT working-point scan and ROOT DSCB + background fit.
+The project vendors the calibrated AO2D readers, single-model training functions and
+RooFit kernels; production never invokes the H3L workflow dispatcher or writes native pt_ct configs.
 
 ## Run
 
-Use the analysis environment with PyROOT/RooFit, hipe4ml, XGBoost, uproot, numpy, pandas, matplotlib and PyYAML. The dedicated `CodeSpace/` ships the native runtime, C++ fitting code, calibration and defaults copied from [H3LAnalysisToolkit](https://github.com/zhengqi-w/H3LAnalysisToolkit) at `949078b837ec083a238ad5378c1b98c22032ad5f`. No sibling checkout or native installation is required. Do not point this pipeline at another study's caches.
+Use a conda environment with ROOT/RooFit, hipe4ml, XGBoost, uproot, pandas,
+numpy, matplotlib, PyYAML and the nlohmann C++ headers. From the repository root:
 
 ```bash
 export HYPER_INPUTS=/path/to/Inputs
-export H3L_DATA_ROOT="$HYPER_INPUTS"
-export H3L_ABSORPTION_ROOT="$HYPER_INPUTS/absorptiontrees"
 export CROSS_SECTION_HAZARD=/path/to/radial_hazard.npz
-python cross_section.py plan configs/lhc25_smoke.yaml --work /path/to/test25
-python cross_section.py run  configs/lhc25_smoke.yaml --work /path/to/test25
-python cross_section.py scan configs/lhc25_smoke.yaml --work /path/to/test25
-python -m unittest -v
+python cross_section.py dry-run --config configs/lhc25_fine.yaml --base /path/to/new-run
+python cross_section.py prepare --config configs/lhc25_fine.yaml --base /path/to/new-run
+python cross_section.py run --base /path/to/new-run --workers 12
+python cross_section.py verify --base /path/to/new-run
 ```
 
-Set `--periods LHC23_PbPb_pass5 LHC24ar_pass3 LHC25_PbPb_pass1` for merged training and signal extraction; one name selects a single period. Set `--charge both|matter|antimatter`; use a different work directory per configuration. The LHC25 test grid is deliberately coarse: 2 R slices, 2 pT groups and 2 ct cells per pair = **8 models, 8 WPs, 8 fits**. It is not the 174-cell study. The period inputs are the data AO2D, the 0-90% pT-reweighted G4list AO2D and the data AnalysisResults.
+Pass `--periods` and `--charge both|matter|antimatter` to preparation (and dry-run).
+Each period is PID-calibrated separately; merged snapshots preserve a period index.
+`cell --base DIR --cell-id 74` runs one real cell and `scan --base DIR` refolds the completed set.
+A frozen manifest and source stamps guard against changed inputs. Preparation requires an empty directory.
+A stopped run resumes completed cells; failed cells are retained, never merged into a neighbor.
+For migration only, `prepare --from-audited-snapshots OLD_RUN` accepts hashed, occupancy-checked **unscored**
+single-period ROOT snapshots. It does not import previous models, WPs or fit yields.
 
-## Grid and output contract
+## Production layout
 
-The LHC25 `both` production definition is `configs/lhc25_fine.yaml`: 16 R intervals times (7+7+6+5+5) ct intervals across five pT groups = 480 distinct cells. Before launching the full fit, use `python cross_section.py audit configs/lhc25_fine.yaml --work /path/to/fine25`. This counts native sideband Data and signal-window reco MC for **every** strict-edge cell. A zero training class makes an independent BDT mathematically undefined, not an efficiency or yield of zero. No small-bin merging or fallback classifiers.
+```text
+preparation/
+  run.json          # selected inputs, parameters and every requested cell
+  SnapshotsData/    # data_<3D key>.root, mc_<3D key>.root (one pair per occupied cell)
+  Models/           # independent model weights
+  TrainingQA/       # detailed training diagnostics
+  WorkingPoints/    # score-efficiency curves, WP ROOT objects, QA/
+  Records/          # terminal cell statuses and intermediate transport arrays
+  Logs/             # compressed per-cell driver logs
+work/
+  MassFits/         # per-cell MC and post-WP data mass fit PDF
+  BDT/              # fitted signal, folded response and WP efficiency QA
+  Scan/             # lifetime vs multiplier PDF, scan.npz and summary.json
+  grid_status.csv   # every original cell, including empty and failed cells
+  grid_coverage.pdf
+```
 
-Grid input forms:
-
-- A rectangular grid: `grid: {pt_edges: [2, 4, 8], ct_edges: [1, 4, 10], radius_edges: [1.5, 5, 12.5]}`. All Cartesian cells are used.
-- An explicit list of R slices with pT edges and ct edges per pT interval, as in the example config.
-- Original unpooled axes with per-pT ct edges: `radius_edges`, `pt_edges`, `ct_edges_by_pt`.
-- A flat table: `grid: {cells_csv: path/to/grid.csv}` (relative to the YAML). Columns are `pt_lo,pt_hi,radius_lo,radius_hi,ct_lo,ct_hi` and optional `charge`. Exact bins, including gaps, are preserved. Overlapping cells are rejected. All radial slices use consistent pT groups. Native strict inequalities are retained at bin edges.
-
-`configs/legacy174.csv` is the exact prior, charge-resolved adaptive layout: 87 matter and 87 antimatter rows. The charge layouts are not identical; it intentionally has no pooled `both` rows. `import_grid.py archive.npz template.yaml new_dir` can reproduce the table and two runnable charge-specific configurations. No pooling is performed by this toolkit.
-
-- `grid_manifest.csv`: all planned cells, including R bounds, shard and native label.
-- `grid_yields.csv`: one row per input cell with the model fingerprint, WP score/efficiency, DSCB raw signal and statistical error, or an explicit incomplete status. Use `fit` to run the BDT/WP/RooFit stages without scanning; use `extract` to rebuild this table without retraining or opening the hazard map.
-- `radius_*/`: resolved native configuration, immutable native stage records, snapshots, trained models, score-efficiency QA, ROOT WP scan, RooFit canvases and primary signal-extraction outputs. A cell is identified by **shard + label**, not label alone.
-- `joint_scan/mass_fits/`: one native fitted mass canvas per 3D cell, with R in its filename.
-- `joint_scan/cells.csv`: exact edges, model digest, score threshold, nominal and replay BDT efficiencies, data counts after WP, fitted raw yield/error, signal significance, fit chi-square, available native fit-quality flags, and MC counts by period.
-- `joint_scan/lifetime_absorption_profile.pdf`, `cell_response_qa.pdf`, `scan.npz`, `summary.json`: statistical scan, reconstructed shape checks and numerical output. Missing fit/model/WP, an empty supported cell, changed config, or failed stage must be investigated, not filled with a default value.
+A typical key is `g074_R_1.5_2.1_pt_4_5_ct_1_2.6_LHC25_PbPb_pass1_both`.
+No additional snapshot copies, per-cell workdirs, radius shards or corrected pt_ct spectra are produced.
+Cuts use strict cell edges. Both training classes are necessary, not sufficient, for extraction.
+Only numerically reliable Data **and** MC fits, valid response support, finite positive yields
+and uncertainties, and successful score replay enter the scan. Other yields are blank, not zero.
 
 ## Forward model
 

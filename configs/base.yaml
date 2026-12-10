@@ -15,11 +15,7 @@ datasets:
     data_path: ${HYPER_INPUTS}/data/AO2D_LHC23PbPb_Pass5_CustomV0s.root
     mc_path: ${HYPER_INPUTS}/mc/AO2D_LHC25g11_G4list_0_90_reweighted.root
     analysisresults_path: ${HYPER_INPUTS}/data/AnalysisResults_LHC23PbPb_Pass5_CustomsV0s.root
-native:
-  common:
-    path:
-      mc_file_for_absorption: ${HYPER_INPUTS}/absorptiontrees/absorption_tree_x1.5.root
-      event_signal_loss_file: ${HYPER_INPUTS}/mc/AnalysisResults_LHC25g11_G4list_EventLoss.root
+extraction:
   fit: {signal_fit_func: dscb, bkg_fit_func: pol2}
 scan:
   hazard: ${CROSS_SECTION_HAZARD}
