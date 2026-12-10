@@ -1,0 +1,12 @@
+# BGBW parameters extracted directly from serialized TF1 objects
+# Collision system: Pb-Pb, sqrt(sNN) = 5.02 TeV
+# Source: Phys. Rev. C 107, 064904 (2023)
+# DOI: 10.1103/PhysRevC.107.064904
+# ROOT source: /Users/zhengqingwang/Downloads/pTspectra.root
+# ROOT source SHA256: 35dc79f814365d597743a725537a984a198c9970d22e96521dc0858072a47945
+# particle centrality root_object mass mass_err beta_max beta_err T T_err n n_err norm norm_err xmin xmax chi2 ndf chi2_ndf
+He3 0-5 he3Spectra_fits_0 2.8084 0 0.872660752503 0 0.0721063423919 0 0.518829903418 0 2.24066801706e+14 0 0 7.5 0 0 nan
+He3 5-10 he3Spectra_fits_1 2.8084 0 0.868154101946 0 0.0703282575447 0 0.522538029948 0 5.31126022913e+14 0 0 7.5 0 0 nan
+He3 10-30 he3Spectra_fits_2 2.8084 0 0.786788034704 0 0.208342380554 0 0.40968232582 0 250.16770617 0 0 7.5 0 0 nan
+He3 30-50 he3Spectra_fits_3 2.8084 0 0.825358328384 0 0.108244937886 0 0.889625875996 0 93597147.7396 0 0 7.5 0 0 nan
+He3 50-90 he3Spectra_fits_4 2.8084 0 0.774809305407 0 0.0498371292727 0 1.08060186006 0 9.02087207885e+20 0 0 7.5 0 0 nan

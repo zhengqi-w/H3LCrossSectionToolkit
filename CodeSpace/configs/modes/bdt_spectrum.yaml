@@ -1,0 +1,75 @@
+# One inner binning vector per line. Settings activate only for the selected mode.
+binning_presets:
+  paper_spectrum:
+    cen_bins: [0, 5, 10, 20, 30, 40, 50, 60, 70, 90]
+    related_multiplicity_center: [2047, 1668, 1253, 848, 559, 351, 205, 110, 38.1]
+    related_multiplicity_uncertainty: [54, 42, 33, 25, 19, 14, 11, 8, 2.9]
+    pt_bins_by_centrality:
+    - [2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 7, 8]
+    - [2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 7, 8]
+    - [2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 7, 8]
+    - [2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 7, 8]
+    - [2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 8]
+    - [2, 2.5, 3, 3.5, 4, 4.5, 5, 6, 8]
+    - [2, 2.5, 3, 3.5, 4, 5, 8]
+    - [2, 2.5, 3, 3.5, 4, 6]
+    - [2, 3, 4, 6]
+  paper_pt_extended:
+    cen_bins: [0, 5, 10, 20, 30, 40, 50, 60, 90]
+    related_multiplicity_center: [2010, 1638, 1232, 836, 552, 347, 203, 60.833333333333336]
+    related_multiplicity_uncertainty: [53, 42, 33, 25, 19, 14, 11, 5.233333333333333]
+    pt_bins_by_centrality:
+    - [2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 7, 8, 10]
+    - [2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 7, 8, 10]
+    - [2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 7, 8, 10]
+    - [2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 7, 8, 10]
+    - [2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 8]
+    - [2, 2.5, 3, 3.5, 4, 5, 6, 8]
+    - [2, 2.5, 3, 3.5, 4, 5, 6]
+    - [2, 2.5, 3, 3.5, 4, 5, 6]
+  paper_pt_charge_split:
+    preset: paper_pt_extended
+    # Charge spectra/ratio omit only the four 0-30% pT 8-10 bins.
+    pt_bins_by_centrality:
+    - [2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 7, 8]
+    - [2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 7, 8]
+    - [2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 7, 8]
+    - [2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 7, 8]
+    - [2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 8]
+    - [2, 2.5, 3, 3.5, 4, 5, 6, 8]
+    - [2, 2.5, 3, 3.5, 4, 5, 6]
+    - [2, 2.5, 3, 3.5, 4, 5, 6]
+  spectrum_standard:
+    cen_bins: [0, 10, 30, 50, 80]
+    related_multiplicity_center: [1857, 1050, 455, 137]
+    related_multiplicity_uncertainty: [54, 33, 19, 8]
+    pt_bins_by_centrality:
+    - [2, 3, 3.5, 4, 4.5, 5, 6, 8]
+    - [2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 8]
+    - [2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 8]
+    - [2, 2.5, 3, 3.5, 4, 5, 8]
+mode_defaults:
+  bdt_spectrum:
+    binning:
+      preset: paper_spectrum
+    selection:
+      basic: ''
+      radius:
+        min: 0.8
+      its_nsigma: 5
+      mc_require_two_body: true
+      dynamic_its_cluster_selection:
+        enable: false
+        tolerance_cm: 0.2
+        layer_mode: all_outer_no_inner
+        daughter_mode: both
+        radius_var: fDecRad
+        he_cluster_var: fITSclusterSizesHe
+        pi_cluster_var: fITSclusterSizesPi
+    analysis:
+      mode_profiles:
+        bdt_spectrum:
+          dimensions: [cen, pt]
+          additional_data_selection: ''
+          process_matter_antimatter_ratio: false
+          ratio_ntrails: 200

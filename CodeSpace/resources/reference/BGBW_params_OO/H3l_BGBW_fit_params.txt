@@ -1,0 +1,5 @@
+Parameters:
+  mass = 2.991
+  beta_max = 0.463
+  T = 0.205 ± 0.17
+  n = 1.61 ± 0.86

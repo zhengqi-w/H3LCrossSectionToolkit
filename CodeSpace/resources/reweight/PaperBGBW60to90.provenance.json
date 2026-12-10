@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "asset": "resources/reweight/PaperBGBW60to90.root",
+  "asset_sha256": "94214bd67f86fd7cb41fbb4618766b47c46f90ba9aafba02dd8e30c7a5bd5938",
+  "source": {
+    "asset": "resources/reweight/PaperBGBW.root",
+    "sha256": "9b8aafc4d5d332e05afa7607cdeb22a1e73be7d324bf6d6288c47ca6bf77dd31"
+  },
+  "owner_request": "For 60\u201390% WP use the 60\u201370% spectrum directly",
+  "transformation": {
+    "new_function": "BlastWave_60_90",
+    "clone_of": "BlastWave_60_70",
+    "refit": false,
+    "rescaling": false,
+    "other_functions_unchanged": [
+      "BlastWave_0_5",
+      "BlastWave_5_10",
+      "BlastWave_10_20",
+      "BlastWave_20_30",
+      "BlastWave_30_40",
+      "BlastWave_40_50",
+      "BlastWave_50_60",
+      "BlastWave_60_70",
+      "BlastWave_70_90"
+    ]
+  },
+  "validation": {
+    "dense_eval_points": 10001,
+    "exact_equal": true,
+    "pt_bin_integrals": [
+      {
+        "low": 2,
+        "high": 2.5,
+        "integral": 4.3047290740039165e-07,
+        "exact_equal": true
+      },
+      {
+        "low": 2.5,
+        "high": 3,
+        "integral": 3.1599812404796424e-07,
+        "exact_equal": true
+      },
+      {
+        "low": 3,
+        "high": 3.5,
+        "integral": 2.045970374739019e-07,
+        "exact_equal": true
+      },
+      {
+        "low": 3.5,
+        "high": 4,
+        "integral": 1.1989274705028804e-07,
+        "exact_equal": true
+      },
+      {
+        "low": 4,
+        "high": 5,
+        "integral": 9.786876840924673e-08,
+        "exact_equal": true
+      },
+      {
+        "low": 5,
+        "high": 6,
+        "integral": 2.32936469675162e-08,
+        "exact_equal": true
+      }
+    ]
+  },
+  "created_at": "2026-11-15T15:53:14.966918+01:00"
+}

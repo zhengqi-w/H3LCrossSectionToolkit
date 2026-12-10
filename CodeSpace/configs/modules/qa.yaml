@@ -1,0 +1,182 @@
+checks:
+  enabled: false
+  save_pdf: true
+  general:
+    variables: [fCentralityFT0C, fNSigmaHe, fNTPCclusHe, fNTPCpidClusHe, fNTPCclusPi, fNTPCpidClusPi, fTPCChi2He, fTPCChi2Pi,
+      fITSChi2He, fITSChi2Pi, fDcaV0Daug, fDcaHe, fDcaPi, fMassH3L, fPt, fEta, fCt, fCosPA, fDecRad, fDecLen, fAvgClusterSizeHe,
+      fAvgClusterSizePi, fAbsGenPt, fGenCt, fGenDecRad, fGenDecLen, fNTPCCrossedRowsHe, fNTPCCrossedRowsPi]
+    axis_pool:
+      fCentralityFT0C:
+        nbins: 100
+        min: 0
+        max: 100
+        title: Centrality (%)
+      fNSigmaHe:
+        nbins: 100
+        min: -5
+        max: 5
+        title: fNSigmaHe
+      fNTPCclusHe:
+        nbins: 160
+        min: 0
+        max: 160
+        title: fNTPCclusHe
+      fNTPCpidClusHe:
+        nbins: 160
+        min: 0
+        max: 160
+        title: fNTPCpidClusHe
+      fNTPCclusPi:
+        nbins: 160
+        min: 0
+        max: 160
+        title: fNTPCclusPi
+      fNTPCpidClusPi:
+        nbins: 160
+        min: 0
+        max: 160
+        title: fNTPCpidClusPi
+      fTPCChi2He:
+        nbins: 100
+        min: 0
+        max: 10
+        title: fTPCChi2He
+      fTPCChi2Pi:
+        nbins: 100
+        min: 0
+        max: 10
+        title: fTPCChi2Pi
+      fITSChi2He:
+        nbins: 160
+        min: 0
+        max: 40
+        title: fITSChi2He
+      fITSChi2Pi:
+        nbins: 160
+        min: 0
+        max: 40
+        title: fITSChi2Pi
+      fDcaV0Daug:
+        nbins: 120
+        min: 0
+        max: 1.2
+        title: fDcaV0Daug
+      fDcaHe:
+        nbins: 80
+        min: -1
+        max: 1
+        title: fDcaHe
+      fDcaPi:
+        nbins: 80
+        min: -1
+        max: 1
+        title: fDcaPi
+      fMassH3L:
+        nbins: 80
+        min: 2.96
+        max: 3.04
+        title: fMassH3L
+      fPt:
+        nbins: 120
+        min: 0
+        max: 12
+        title: fPt
+      fEta:
+        nbins: 100
+        min: -1
+        max: 1
+        title: fEta
+      fCt:
+        nbins: 120
+        min: 0
+        max: 40
+        title: fCt
+      fCosPA:
+        nbins: 100
+        min: 0.95
+        max: 1
+        title: fCosPA
+      fDecRad:
+        nbins: 100
+        min: 0
+        max: 5
+        title: fDecRad
+      fDecLen:
+        nbins: 120
+        min: 0
+        max: 40
+        title: fDecLen
+      fAvgClusterSizeHe:
+        nbins: 15
+        min: 0
+        max: 15
+        title: fAvgClusterSizeHe
+      fAvgClusterSizePi:
+        nbins: 15
+        min: 0
+        max: 15
+        title: fAvgClusterSizePi
+      fAbsGenPt:
+        nbins: 120
+        min: 0
+        max: 12
+        title: fAbsGenPt
+      fGenCt:
+        nbins: 120
+        min: 0
+        max: 40
+        title: fGenCt
+      fGenDecRad:
+        nbins: 100
+        min: 0
+        max: 5
+        title: fGenDecRad
+      fGenDecLen:
+        nbins: 120
+        min: 0
+        max: 40
+        title: fGenDecLen
+      fNTPCCrossedRowsHe:
+        nbins: 160
+        min: 0
+        max: 160
+        title: fNTPCCrossedRowsHe
+      fNTPCCrossedRowsPi:
+        nbins: 160
+        min: 0
+        max: 160
+        title: fNTPCCrossedRowsPi
+  mc_checks:
+    enable: true
+    selection: ''
+    tree: O2mchypcands
+    variables: [fAbsGenPt, fAvgClusterSizeHe, fAvgClusterSizePi, fNTPCclusHe, fNTPCpidClusHe, fNTPCclusPi, fNTPCpidClusPi,
+      fNSigmaHe, fMassH3L, fDecRad, fGenDecRad, fCt, fGenCt, fDecLen, fNTPCCrossedRowsHe, fNTPCCrossedRowsPi]
+    hist2d_pairs:
+    - [fNSigmaHe, fAvgClusterSizeHe]
+    - [fNTPCpidClusHe, fAvgClusterSizeHe]
+    - [fNTPCpidClusPi, fAvgClusterSizePi]
+    - [fMassH3L, fCt]
+    - [fMassH3L, fGenCt]
+  data_all_checks:
+    enable: false
+    selection: ''
+    variables: [fPt, fCt, fAvgClusterSizeHe, fAvgClusterSizePi, fNTPCclusHe, fNTPCpidClusHe, fNTPCclusPi, fNTPCpidClusPi,
+      fMassH3L, fNSigmaHe, fDecRad, fDecLen, fNTPCCrossedRowsHe, fNTPCCrossedRowsPi]
+    hist2d_pairs:
+    - [fNSigmaHe, fAvgClusterSizeHe]
+    - [fNTPCpidClusHe, fAvgClusterSizeHe]
+    - [fNTPCpidClusPi, fAvgClusterSizePi]
+    - [fMassH3L, fCt]
+  hypertriton_onthefly_checks:
+    enable: true
+    save_hypertriton_qa_tree: true
+    qa_tree_max_entries_per_bin: 200000
+    qa_tree_skip_labels: [ct_0_1]
+    nsigmas_mass_window: 3
+    selection: ''
+    variables: [fPt, fCt, fDcaV0Daug, fDcaHe, fDcaPi, fCosPA, fNSigmaHe, fDecRad, fMassH3L, fAvgClusterSizeHe, fCentralityFT0C]
+    hist2d_pairs:
+    - [fPt, fAvgClusterSizeHe]
+    - [fDecRad, fAvgClusterSizeHe]
+    - [fMassH3L, fCt]

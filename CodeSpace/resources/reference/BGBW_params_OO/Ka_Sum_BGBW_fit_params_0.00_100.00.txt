@@ -1,0 +1,14 @@
+Particle: Ka
+Charge: Sum
+Centrality: [0.0, 100.0]
+Fit range: 0.3 2
+Function: BlastWave Sum Ka
+Chi2: 2.78446
+NDF: 20
+Prob: 0.999998
+Parameters:
+  mass = 0.49368
+  beta_max = 0.9365874853
+  T = 0.2697547246
+  n = 9.999999336
+  norm = 5.17439229

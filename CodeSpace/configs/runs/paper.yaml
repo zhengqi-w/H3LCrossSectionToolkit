@@ -1,0 +1,104 @@
+extends: ../defaults.yaml
+run:
+  name: PaperBDTSpectrum
+  mode: bdt_spectrum
+  periods: [LHC23_PbPb_pass5, LHC24ar_pass3, LHC25_PbPb_pass1]
+  matter: both
+  split_matter_antimatter: false
+  systematics: true
+  mc_closure_test: false
+  preset: paper
+selection:
+  radius: {min: 0.8}
+binning:
+  preset: paper_pt_extended
+common:
+  parameters:
+    add_event_signal_loss_cen_pt: [true, true, true, true, true, true, true, true]
+fit:
+  integral_fit_func_by_centrality:
+    '60_90': fBGBW
+  integral_fit_parameters_by_centrality:
+    '60_90':
+      fBGBW:
+        initial: [0.6, 0.2, 1, 500]
+        limits: [[0.2, 0.9], [0.05, 0.6], [0.01, 5], [1.0e-300, 1.0e+300]]
+        fixed: [false, false, false, false]
+  integral_fit_fix_parameters_by_centrality:
+    '60_90': false
+systematics:
+  integral_fit_funcs_by_centrality:
+    '60_90': [fBGBW, fLevi, fBoltzmann]
+checks:
+  enabled: true
+  mc_checks:
+    enable: false
+  general:
+    axis_pool:
+      fDecRad:
+        nbins: 160
+        min: 0
+        max: 40
+        title: fDecRad
+  hypertriton_onthefly_checks:
+    enable: true
+    save_hypertriton_qa_tree: true
+    qa_tree_max_entries_per_bin: -1
+    qa_tree_skip_labels: []
+    hist2d_pairs:
+    - [fPt, fAvgClusterSizeHe]
+    - [fDecRad, fAvgClusterSizeHe]
+    - [fMassH3L, fCt]
+    - [fDecRad, fCt]
+profiles:
+  pt_extended:
+    run:
+      name: PaperBDTSpectrum
+      split_matter_antimatter: false
+    binning:
+      preset: paper_pt_extended
+  pt_extended_matter:
+    run:
+      name: PaperBDTSpectrum
+      split_matter_antimatter: true
+      matter: matter
+    binning:
+      preset: paper_pt_charge_split
+  pt_extended_antimatter:
+    run:
+      name: PaperBDTSpectrum
+      split_matter_antimatter: true
+      matter: antimatter
+    binning:
+      preset: paper_pt_charge_split
+  pt_extended_ratio:
+    run:
+      name: PaperBDTSpectrum
+      split_matter_antimatter: true
+      matter: both
+    binning:
+      preset: paper_pt_charge_split
+    common:
+      path:
+        snapshot_dir: ${H3L_WORK_ROOT}/PaperBDTSpectrum/SnapShotsData/bdt_spectrum
+    analysis:
+      bdt_spectrum:
+        process_matter_antimatter_ratio: true
+        ratio_ntrails: 200
+        charge_inputs:
+          matter:
+            snapshot_dir: ${H3L_WORK_ROOT}/PaperBDTSpectrum/SnapShotsData/bdt_spectrum/matter/LHC23_PbPb_pass5_LHC24ar_pass3_LHC25_PbPb_pass1
+            model_dir: ${H3L_WORK_ROOT}/PaperBDTSpectrum/MLProcess/bdt_spectrum/matter/LHC23_PbPb_pass5_LHC24ar_pass3_LHC25_PbPb_pass1/TrainedModels
+            wp_dir: ${H3L_WORK_ROOT}/PaperBDTSpectrum/MLProcess/bdt_spectrum/matter/LHC23_PbPb_pass5_LHC24ar_pass3_LHC25_PbPb_pass1/WorkingPoint
+            qa_dir: ${H3L_WORK_ROOT}/PaperBDTSpectrum/MLProcess/bdt_spectrum/matter/LHC23_PbPb_pass5_LHC24ar_pass3_LHC25_PbPb_pass1/QAPlots
+          antimatter:
+            snapshot_dir: ${H3L_WORK_ROOT}/PaperBDTSpectrum/SnapShotsData/bdt_spectrum/antimatter/LHC23_PbPb_pass5_LHC24ar_pass3_LHC25_PbPb_pass1
+            model_dir: ${H3L_WORK_ROOT}/PaperBDTSpectrum/MLProcess/bdt_spectrum/antimatter/LHC23_PbPb_pass5_LHC24ar_pass3_LHC25_PbPb_pass1/TrainedModels
+            wp_dir: ${H3L_WORK_ROOT}/PaperBDTSpectrum/MLProcess/bdt_spectrum/antimatter/LHC23_PbPb_pass5_LHC24ar_pass3_LHC25_PbPb_pass1/WorkingPoint
+            qa_dir: ${H3L_WORK_ROOT}/PaperBDTSpectrum/MLProcess/bdt_spectrum/antimatter/LHC23_PbPb_pass5_LHC24ar_pass3_LHC25_PbPb_pass1/QAPlots
+      mode_profiles:
+        bdt_spectrum:
+          process_matter_antimatter_ratio: true
+          ratio_ntrails: 200
+      systematics:
+        syst_ntrails: 200

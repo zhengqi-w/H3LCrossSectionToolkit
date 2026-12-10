@@ -1,0 +1,6 @@
+extends: ../defaults.yaml
+run:
+  mode: topology_spectrum
+  periods: [LHC25_PbPb_pass1]
+  matter: both
+  systematics: false

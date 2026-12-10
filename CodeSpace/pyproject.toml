@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "h3l-toolkit"
+version = "0.3.0"
+description = "Modular H3L spectra and lifetime analysis workflow"
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6.0.2,<7"]
+
+[project.scripts]
+h3l = "h3l_toolkit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src/python"]

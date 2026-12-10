@@ -1,0 +1,71 @@
+common:
+  path:
+    mc_file_for_absorption: ${H3L_ABSORPTION_ROOT}/absorption_tree_x1.5.root
+    spectrum_file: ${H3L_TOOLKIT_ROOT}/resources/reweight/ReweightFunc.root
+    event_signal_loss_file: ${H3L_DATA_ROOT}/derived/Hypertriton_2body/LHC23_PbPb_pass5/mc/LHC25g11_G4list/EventLoss/AnalysisResults.root
+  wp_files:
+    bdt_spectrum: WorkingPoint_SpectrumTest.txt
+    pt_ct: WorkingPoint_Crosssection_V0s.txt
+    ct_single: WorkingPoint_CtSingle.txt
+    rad_ct: WorkingPoint_RadCt.txt
+  tree_names:
+    data: O2hypcands
+    mc: O2mchypcands
+    absorption: he3candidates
+  tags:
+    collision_system: Pb--Pb
+    collision_energy: '#sqrt{#it{s_{NN}}} 5.36 TeV'
+    use_performance: false
+    performance_label: ALICE Performance
+    period: ''
+    period_mark: analysis
+  parameters:
+    branching_ratio: 0.25
+    delta_rap: 2
+    original_ctao_absorption: 7.6
+    mass_min: 2.96
+    mass_max: 3.04
+    sigma_range_mc_to_data: [1, 1.2]
+    add_event_signal_loss_cen_pt: [true]
+    mass_nbins_mc: 80
+    mass_nbins_data: 50
+    mass_fit_use_binned_data: false
+    mass_fit_prefit_sidebands: true
+    mass_fit_sideband_exclusion_sigma: 4
+  selection:
+    basic_selection_data: ''
+    mc_acceptance_require_two_body: true
+    dynamic_its_cluster_selection:
+      enable: false
+      tolerance_cm: 0.2
+      layer_mode: all_outer_no_inner
+      daughter_mode: both
+      radius_var: fDecRad
+      he_cluster_var: fITSclusterSizesHe
+      pi_cluster_var: fITSclusterSizesPi
+  event_hist:
+    n_events_hist: hyper-reco-task/hCentFT0C
+execution:
+  enable: true
+  combine_period: false
+  flat_combined_output: true
+  training_mode: bdt_spectrum
+  wp_mode: bdt_spectrum
+  analysis_mode: bdt_spectrum
+  mc_closure_test: false
+  enable_implicit_mt: true
+  do_systematics: false
+  save_results_to_pdf: true
+output: {}
+compatibility:
+  analysis:
+    selection:
+      add_performance: false
+  output:
+    root_layout_version: v1
+    write_csv_summary: true
+    write_pdf: true
+  preprocess:
+    wp:
+      max_sideband_rel_diff: 999
+      signal_window_sigma: 3

@@ -1,0 +1,20 @@
+# Versions observed in the working MLenv, not a generated cross-platform lock.
+name: h3l-toolkit
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10.16
+  - root=6.38.04
+  - numpy=1.26.4
+  - pip
+  - pip:
+      - scipy==1.14.1
+      - pandas==2.2.3
+      - scikit-learn==1.6.0
+      - xgboost==1.7.6
+      - hipe4ml==0.0.18
+      - matplotlib==3.9.3
+      - uproot==5.5.1
+      - awkward==2.7.2
+      - PyYAML==6.0.2
+      - joblib==1.4.2

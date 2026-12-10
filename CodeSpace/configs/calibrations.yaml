@@ -1,0 +1,81 @@
+# Per-period data/MC PID banks; calibrated before period merging.
+training:
+  calibrated_tpc_nsigma:
+    data:
+      bb_parameters: [-312.448782, 0.6942342408, 1.605035226, 0.4512311404, 2.809780723]
+      resolution: 0.09
+    mc:
+      bb_parameters: [-373.356611, 0.8798789589, 1.766619195, 0.5449769489, 2.625507903]
+      resolution: 0.09
+    periods:
+      LHC23_PbPb_pass5:
+        data:
+          bb_parameters: [-990.162705, 1.814961687, 2.85930974, 0.6230363188, 1.836493896]
+          resolution: 0.09
+        mc:
+          bb_parameters: [-349.4021966, 0.606433477, 1.475134073, 0.7351396069, 2.472890723]
+          resolution: 0.09
+      LHC24ar_pass3:
+        data:
+          bb_parameters: [-823.1357384, 1.766643733, 2.852952019, 0.5684179404, 1.967301487]
+          resolution: 0.09
+        mc:
+          bb_parameters: [-304.9508944, 0.6422312547, 1.519604658, 0.8622109814, 2.308328364]
+          resolution: 0.09
+      LHC25_PbPb_pass1:
+        data:
+          bb_parameters: [-309.4525008, 0.6837101672, 1.589496277, 0.4517242062, 2.807225744]
+          resolution: 0.09
+        mc:
+          bb_parameters: [-317.6101185, 0.6233506658, 1.518798127, 0.7336607867, 2.50535981]
+          resolution: 0.09
+      LHC25_PbPb_pass1_ForARC:
+        data:
+          bb_parameters: [-309.4525008, 0.6837101672, 1.589496277, 0.4517242062, 2.807225744]
+          resolution: 0.09
+        mc:
+          bb_parameters: [-317.6101185, 0.6233506658, 1.518798127, 0.7336607867, 2.50535981]
+          resolution: 0.09
+  calibrated_its_nsigma:
+    data:
+      signal_parameters: [2.710574688, 1.562162262, 5.033041889]
+      relative_resolution: 0.1039258553
+    mc:
+      signal_parameters: [3.394080103, 1.366791772, 6.004871502]
+      relative_resolution: 0.1244942092
+    periods:
+      LHC23_PbPb_pass5:
+        data:
+          signal_parameters: [2.852650741, 1.485867144, 5.026402515]
+          relative_resolution: 0.1049822538
+        mc:
+          signal_parameters: [3.613755229, 1.207428877, 5.742613713]
+          relative_resolution: 0.1237587845
+      LHC24ar_pass3:
+        data:
+          signal_parameters: [2.685775375, 1.576638546, 5.039519495]
+          relative_resolution: 0.1036033968
+        mc:
+          signal_parameters: [3.285260004, 1.517343655, 6.147733862]
+          relative_resolution: 0.1212551985
+      LHC25_PbPb_pass1:
+        data:
+          signal_parameters: [2.65208097, 1.59909923, 5.044636205]
+          relative_resolution: 0.1027084659
+        mc:
+          signal_parameters: [3.177022193, 1.53561304, 6.21957426]
+          relative_resolution: 0.1251853976
+      LHC25_PbPb_pass1_ForARC:
+        data:
+          signal_parameters: [2.65208097, 1.59909923, 5.044636205]
+          relative_resolution: 0.1027084659
+        mc:
+          signal_parameters: [3.177022193, 1.53561304, 6.21957426]
+          relative_resolution: 0.1251853976
+      LHC25_PbPb_pass1_ForARC_AvgClSizeHeGt5:
+        data:
+          signal_parameters: [2.65208097, 1.59909923, 5.044636205]
+          relative_resolution: 0.1027084659
+        mc:
+          signal_parameters: [3.177022193, 1.53561304, 6.21957426]
+          relative_resolution: 0.1251853976

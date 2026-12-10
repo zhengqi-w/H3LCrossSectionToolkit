@@ -1,0 +1,14 @@
+Particle: Pr
+Charge: Sum
+Centrality: [40.0, 50.0]
+Fit range: 0.35 3
+Function: BlastWave Sum Pr
+Chi2: 9.64256
+NDF: 24
+Prob: 0.99587
+Parameters:
+  mass = 0.938
+  beta_max = 0.6801898678
+  T = 0.2237224681
+  n = 1.848666517
+  norm = 1.953513116

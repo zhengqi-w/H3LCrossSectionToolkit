@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://h3l-analysis.local/config.schema.json",
+  "title": "H3L resolved workflow configuration",
+  "type": "object",
+  "required": ["common", "execution", "preprocess", "analysis", "checks", "output"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": 1},
+    "extends": {"oneOf": [{"type": "string"}, {"type": "array", "items": {"type": "string"}}]},
+    "common": {
+      "type": "object",
+      "required": ["path", "binning"],
+      "properties": {
+        "path": {"type": "object", "additionalProperties": {"type": "string"}},
+        "periods": {"type": "array", "items": {"type": "object", "required": ["tag", "data_path", "mc_path"], "properties": {"tag": {"type": "string", "minLength": 1}, "data_path": {"type": "string"}, "mc_path": {"type": "string"}, "analysisresults_path": {"type": "string"}}}},
+        "binning": {"type": "object"},
+        "selection": {"type": "object"},
+        "parameters": {"type": "object"},
+        "tags": {"type": "object"}
+      }
+    },
+    "execution": {
+      "type": "object",
+      "required": ["training_mode", "wp_mode", "analysis_mode"],
+      "properties": {
+        "enable": {"type": "boolean"},
+        "combine_period": {"type": "boolean"},
+        "do_systematics": {"type": "boolean"},
+        "mc_closure_test": {"type": "boolean"},
+        "validation_replay": {"type": "boolean"},
+        "training_mode": {"$ref": "#/$defs/mode"},
+        "wp_mode": {"$ref": "#/$defs/mode"},
+        "analysis_mode": {"$ref": "#/$defs/mode"}
+      }
+    },
+    "preprocess": {"type": "object"},
+    "analysis": {
+      "type": "object",
+      "properties": {
+        "corrections": {
+          "type": "object",
+          "properties": {"frozen_absorption_file": {"type": "string"}}
+        }
+      }
+    },
+    "checks": {"type": "object"},
+    "output": {"type": "object"},
+    "runtime": {"type": "object"}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "mode": {"enum": ["bdt_spectrum", "topology_spectrum", "pt_ct", "rad_ct", "ct_single", "cen_pt", "pt_ct_single", "pt_single"]}
+  }
+}

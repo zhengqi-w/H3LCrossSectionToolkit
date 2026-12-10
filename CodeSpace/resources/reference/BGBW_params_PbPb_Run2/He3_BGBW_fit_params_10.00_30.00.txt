@@ -1,0 +1,38 @@
+Collision system: Pb-Pb
+sqrt(sNN): 5.02 TeV
+Particle: He3
+Centrality: [10, 30]
+Function: Boltzmann-Gibbs blast-wave
+Source: Phys. Rev. C 107, 064904 (2023)
+DOI: 10.1103/PhysRevC.107.064904
+ROOT source: /Users/zhengqingwang/Downloads/pTspectra.root
+ROOT source SHA256: 35dc79f814365d597743a725537a984a198c9970d22e96521dc0858072a47945
+ROOT object: he3Spectra_fits_2
+Fit range (GeV/c): [0, 7.5]
+Fit statistics:
+  chi2 = 0
+  ndf = 0
+  chi2_ndf = unavailable
+Parameters:
+  mass = 2.8084 +/- 0 GeV/c^2
+  beta_max = 0.786788034704 +/- 0
+  T = 0.208342380554 +/- 0 GeV
+  n = 0.40968232582 +/- 0
+  norm = 250.16770617 +/- 0
+ROOT parameter names:
+  p0 = mass
+  p1 = beta_max
+  p2 = T
+  p3 = n
+  p4 = norm
+Parameter limits:
+  p0 = [2.8084, 2.8084]
+  p1 = [0.01, 0.99]
+  p2 = [0.01, 1]
+  p3 = [0.01, 10]
+  p4 = [0, 0]
+Notes:
+  Values and uncertainties are copied verbatim from the serialized TF1.
+  beta_max is parameter 1; its original ROOT name is beta_max.
+  norm is function-convention dependent and should not be compared across implementations.
+  The serialized TF1 stores zero parameter errors and chi2/ndf = 0/0; no uncertainties were invented.

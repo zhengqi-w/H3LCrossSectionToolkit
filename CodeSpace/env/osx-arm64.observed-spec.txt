@@ -1,0 +1,9 @@
+# Observed direct conda package/build pins from MLenv on osx-arm64.
+# This is a platform-specific input specification, NOT a solved lockfile and
+# NOT a claim that transitive dependencies or artifacts have been reproduced.
+# conda create -n h3l-toolkit --platform osx-arm64 -c conda-forge --file env/osx-arm64.observed-spec.txt
+# Install the matching pip packages from environment.yml afterward.
+python=3.10.16=h870587a_1_cpython
+root=6.38.04=py310h7c4cda7_1
+root_base=6.38.04=cxx20_hee0bfb7_1
+numpy=1.26.4=py310hd45542a_0

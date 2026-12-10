@@ -1,0 +1,6 @@
+extends: ../defaults.yaml
+run:
+  mode: pt_single
+  periods: [LHC25_PbPb_pass1]
+  matter: both
+  systematics: false

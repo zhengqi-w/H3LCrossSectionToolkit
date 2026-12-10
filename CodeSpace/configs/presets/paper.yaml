@@ -1,0 +1,255 @@
+run_presets:
+  paper:
+    mode: bdt_spectrum
+    settings:
+      working_point:
+        use_spectrum: true
+        use_spectrum_override: []
+      analysis:
+        mode_profiles:
+          bdt_spectrum:
+            corrections:
+              mc_acceptance_centrality_overrides:
+                enable: true
+                ranges:
+                - target: [0, 5]
+                  source: [0, 10]
+        bdt_spectrum:
+          process_matter_antimatter_ratio: false
+      common:
+        path:
+          spectrum_file: ${H3L_TOOLKIT_ROOT}/resources/reweight/PaperBGBW60to90.root
+        parameters:
+          add_event_signal_loss_cen_pt: [true, true, true, true, true, true, true, true, true]
+        tags:
+          period_mark: CustomV0s_HadronPID_ARC
+      fit:
+        integral_fit_func_by_centrality:
+          '60_70': fBGBW
+          '70_90': fBGBW
+        integral_fit_parameters_by_centrality:
+          '0_5':
+            fBGBW:
+              limits:
+              - [0.2, 0.9]
+              - [0.05, 0.6]
+              - [0.01, 5]
+              - [1.0e-300, 1.0e+300]
+              fixed: [false, true, true, false]
+              initial: [0.874161661554, 0.0937309303137, 0.503356975384, 500]
+            fBGBWRun2PiKp:
+              fixed: [false, true, true, false]
+              initial: [0.9066525, 0.09, 0.735, 500]
+            fBGBWRun2He3:
+              fixed: [false, true, true, false]
+              initial: [0.872660752503, 0.0721063423919, 0.518829903418, 500]
+          '5_10':
+            fBGBW:
+              limits:
+              - [0.2, 0.9]
+              - [0.05, 0.6]
+              - [0.01, 5]
+              - [1.0e-300, 1.0e+300]
+              fixed: [false, true, true, false]
+              initial: [0.868722804319, 0.0995866502178, 0.513580861216, 500]
+            fBGBWRun2PiKp:
+              fixed: [false, true, true, false]
+              initial: [0.90288, 0.091, 0.736, 500]
+            fBGBWRun2He3:
+              fixed: [false, true, true, false]
+              initial: [0.868154101946, 0.0703282575447, 0.522538029948, 500]
+          '10_20':
+            fBGBW:
+              limits:
+              - [0.2, 0.9]
+              - [0.05, 0.6]
+              - [0.01, 5]
+              - [1.0e-300, 1.0e+300]
+              fixed: [false, true, true, false]
+              initial: [0.850327655433, 0.115858081892, 0.515539194468, 500]
+            fBGBWRun2PiKp:
+              fixed: [false, true, true, false]
+              initial: [0.8970225, 0.094, 0.739, 500]
+            fBGBWRun2He3:
+              fixed: [false, true, true, false]
+              initial: [0.786788034704, 0.208342380554, 0.40968232582, 500]
+          '20_30':
+            fBGBW:
+              limits:
+              - [0.2, 0.9]
+              - [0.05, 0.6]
+              - [0.01, 5]
+              - [1.0e-300, 1.0e+300]
+              fixed: [false, true, true, false]
+              initial: [0.816725489114, 0.146550570185, 0.500030908813, 500]
+            fBGBWRun2PiKp:
+              fixed: [false, true, true, false]
+              initial: [0.8908765, 0.097, 0.771, 500]
+            fBGBWRun2He3:
+              fixed: [false, true, true, false]
+              initial: [0.786788034704, 0.208342380554, 0.40968232582, 500]
+          '30_40':
+            fBGBW:
+              limits:
+              - [0.2, 0.9]
+              - [0.05, 0.6]
+              - [0.01, 5]
+              - [1.0e-300, 1.0e+300]
+              fixed: [false, true, true, false]
+              initial: [0.818405566052, 0.133316010669, 0.654378883642, 500]
+            fBGBWRun2PiKp:
+              fixed: [false, true, true, false]
+              initial: [0.879508, 0.101, 0.828, 500]
+            fBGBWRun2He3:
+              fixed: [false, true, true, false]
+              initial: [0.825358328384, 0.108244937886, 0.889625875996, 500]
+          '40_50':
+            fBGBW:
+              limits:
+              - [0.2, 0.9]
+              - [0.05, 0.6]
+              - [0.01, 5]
+              - [1.0e-300, 1.0e+300]
+              fixed: [false, true, true, false]
+              initial: [0.771239161898, 0.163463470054, 0.710376832984, 500]
+            fBGBWRun2PiKp:
+              fixed: [false, true, true, false]
+              initial: [0.86513, 0.108, 0.908, 500]
+            fBGBWRun2He3:
+              fixed: [false, true, true, false]
+              initial: [0.825358328384, 0.108244937886, 0.889625875996, 500]
+          '50_60':
+            fBGBW:
+              limits:
+              - [0.2, 0.9]
+              - [0.05, 0.6]
+              - [0.01, 5]
+              - [1.0e-300, 1.0e+300]
+              fixed: [false, true, true, false]
+              initial: [0.602030979308, 0.240108730991, 0.381428795477, 500]
+            fBGBWRun2PiKp:
+              fixed: [false, true, true, false]
+              initial: [0.849982, 0.115, 1.052, 500]
+            fBGBWRun2He3:
+              fixed: [false, true, true, false]
+              initial: [0.774809305407, 0.0498371292727, 1.08060186006, 500]
+          '60_70':
+            fBGBW:
+              limits:
+              - [0.2, 0.9]
+              - [0.05, 0.6]
+              - [0.01, 5]
+              - [1.0e-300, 1.0e+300]
+              fixed: [false, true, true, false]
+              initial: [0.545081661341, 0.262301684763, 0.787360659377, 500]
+            fBGBWRun2PiKp:
+              fixed: [false, true, true, false]
+              initial: [0.825286, 0.129, 1.262, 500]
+            fBGBWRun2He3:
+              fixed: [false, true, true, false]
+              initial: [0.774809305407, 0.0498371292727, 1.08060186006, 500]
+          '70_90':
+            fBGBW:
+              limits:
+              - [0.2, 0.9]
+              - [0.05, 0.6]
+              - [0.01, 5]
+              - [1.0e-300, 1.0e+300]
+              fixed: [false, true, true, false]
+              initial: [0.463723529321, 0.2810042475, 1.16957733715, 500]
+            fBGBWRun2PiKp:
+              fixed: [false, true, true, false]
+              initial: [0.799965, 0.147, 1.678, 500]
+            fBGBWRun2He3:
+              fixed: [false, true, true, false]
+              initial: [0.774809305407, 0.0498371292727, 1.08060186006, 500]
+            fLevi:
+              limits:
+              - [0.2, 0.8]
+              - [8, 80]
+              - [1.0e-09, 0.0001]
+              initial: [0.42, 12, 1]
+        integral_fit_fix_parameters_by_centrality:
+          '0_5': true
+          '5_10': true
+          '10_20': true
+          '20_30': true
+          '30_40': true
+          '40_50': true
+          '50_60': true
+          '60_70': true
+          '70_90': true
+      corrections:
+        mc_acceptance_centrality_overrides:
+          enable: true
+          ranges:
+          - target: [0, 5]
+            source: [0, 10]
+      systematics:
+        integral_fit_funcs: [fBGBW, fBGBWRun2PiKp, fBGBWRun2He3]
+        integral_fit_funcs_by_centrality:
+          '0_5': [fBGBW, fBGBWRun2PiKp, fBGBWRun2He3]
+          '5_10': [fBGBW, fBGBWRun2PiKp, fBGBWRun2He3]
+          '10_20': [fBGBW, fBGBWRun2PiKp, fBGBWRun2He3]
+          '20_30': [fBGBW, fBGBWRun2PiKp, fBGBWRun2He3]
+          '30_40': [fBGBW, fBGBWRun2PiKp, fBGBWRun2He3]
+          '40_50': [fBGBW, fBGBWRun2PiKp, fBGBWRun2He3]
+          '50_60': [fBGBW, fBGBWRun2PiKp, fBGBWRun2He3]
+          '60_70': [fBGBW, fBGBWRun2PiKp, fBGBWRun2He3, fLevi, fBoltzmann]
+          '70_90': [fBGBW, fBGBWRun2PiKp, fBGBWRun2He3, fLevi, fBoltzmann]
+      training:
+        training_variables: [fDcaV0Daug, fDcaHe, fDcaPi, fCosPA, fNSigmaHe, fCt]
+        use_training_overrides: true
+        training_overrides:
+        - name: central_0_10_lowpt_high_discrimination
+          enable: false
+          modes: [cen_pt]
+          bins:
+          - type: cen_pt
+            centrality_ranges:
+            - [0, 5]
+            - [5, 10]
+            pt_ranges:
+            - [2, 2.5]
+          mc_centrality_range: [0, 10]
+          side_band_edges: [2.98, 3.005]
+          training_variables: [fDcaV0Daug, fDcaHe, fDcaPi, fCosPA, fNSigmaHe, fNTPCCrossedRowsHe, fNTPCCrossedRowsPi, fCt]
+          bkg_fraction_max: 3
+          test_set_size: 0.45
+          hyperparams:
+            max_depth: 5
+            gamma: 1
+            min_split_loss: 1
+            learning_rate: 0.035
+            n_estimators: 1200
+            min_child_weight: 2
+            subsample: 0.8
+            colsample_bytree: 0.9
+            tree_method: hist
+            seed: 42
+        - name: central_high_background
+          enable: true
+          modes: [cen_pt]
+          bins:
+          - type: cen_pt
+            centrality_ranges:
+            - [0, 5]
+            - [5, 10]
+          mc_centrality_range: [0, 10]
+        - name: low_pt_extended_variables
+          enable: false
+          modes: [cen_pt]
+          bins:
+          - type: cen_pt
+            centrality_ranges:
+            - [10, 20]
+            - [20, 30]
+            - [30, 40]
+            - [40, 50]
+            - [50, 60]
+            - [60, 70]
+          training_variables: [fDcaV0Daug, fDcaHe, fDcaPi, fCosPA, fNSigmaHe, fNTPCCrossedRowsHe, fNTPCCrossedRowsPi, fCt]
+        use_optuna: true
+      calibration:
+        tpc: true
+        its: true

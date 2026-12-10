@@ -1,0 +1,9 @@
+extends: ../defaults.yaml
+run:
+  mode: ct_single
+  periods: [LHC25_PbPb_pass1]
+  matter: both
+  systematics: false
+training:
+  training_variables: [fDcaV0Daug, fDcaHe, fDcaPi, fCosPA, fNSigmaHe]
+  use_training_overrides: false

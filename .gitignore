@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+work/
+*.root
+*.npz
+*.pkl
+!CodeSpace/resources/reweight/*.root
+build/
+*.so
+*.pcm
+*.dylib

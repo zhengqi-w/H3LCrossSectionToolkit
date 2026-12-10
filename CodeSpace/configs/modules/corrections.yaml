@@ -1,0 +1,10 @@
+analysis:
+  event_signal_loss_method: multiplicity
+  selection:
+    is_matter: both
+    use_split_matter_antimatter: false
+    additional_data_selection_general: ''
+corrections:
+  mc_acceptance_centrality_overrides:
+    enable: false
+    ranges: []

@@ -1,0 +1,37 @@
+Collision system: Pb-Pb
+sqrt(sNN): 5.02 TeV
+Particle: AntiDeuteron
+Centrality: [0, 5]
+Function: Boltzmann-Gibbs blast-wave
+Source: Phys. Rev. C 107, 064904 (2023)
+DOI: 10.1103/PhysRevC.107.064904
+ROOT source: /Users/zhengqingwang/Downloads/pTspectra.root
+ROOT source SHA256: 35dc79f814365d597743a725537a984a198c9970d22e96521dc0858072a47945
+ROOT object: antidSpectra_fits_0
+Fit range (GeV/c): [0, 6.5]
+Fit statistics:
+  chi2 = 5.02982839834
+  ndf = 16
+  chi2_ndf = 0.314364274896
+Parameters:
+  mass = 1.87561 +/- 0 GeV/c^2
+  beta_max = 0.883637490285 +/- 0.00411133262438
+  T = 0.0813043179204 +/- 0.00654014617984 GeV
+  n = 0.567527877045 +/- 0.0234574813824
+  norm = 18202729153.3 +/- 36018842659
+ROOT parameter names:
+  p0 = mass
+  p1 = #beta
+  p2 = temp
+  p3 = n
+  p4 = norm
+Parameter limits:
+  p0 = [1.87561, 1.87561]
+  p1 = [0.2, 0.95]
+  p2 = [0.03, 0.3]
+  p3 = [0.2, 1.4]
+  p4 = [0, 0]
+Notes:
+  Values and uncertainties are copied verbatim from the serialized TF1.
+  beta_max is parameter 1; its original ROOT name is #beta.
+  norm is function-convention dependent and should not be compared across implementations.

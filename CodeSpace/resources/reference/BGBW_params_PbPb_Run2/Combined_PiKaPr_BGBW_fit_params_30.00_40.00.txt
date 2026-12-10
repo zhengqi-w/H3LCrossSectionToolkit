@@ -1,0 +1,18 @@
+Collision system: Pb-Pb
+sqrt(sNN): 5.02 TeV
+Particles: pi+-, K+-, p and pbar (combined fit)
+Centrality: [30.0, 40.0]
+Fit ranges (GeV/c): pi [0.5, 1.0], K [0.2, 1.5], p [0.3, 3.0]
+Function: Combined Boltzmann-Gibbs blast-wave
+Source: Phys. Rev. C 101, 044907 (2020), Table V
+DOI: 10.1103/PhysRevC.101.044907
+Multiplicity:
+  dNch_deta = 512 +/- 15
+Parameters:
+  beta_avg = 0.622 +/- 0.003
+  beta_max = 0.8795080
+  T = 0.101 +/- 0.003
+  n = 0.828 +/- 0.015
+Notes:
+  beta_max is derived as beta_avg * (2 + n) / 2.
+  Its uncertainty is not quoted because the beta_avg-n covariance is unavailable.

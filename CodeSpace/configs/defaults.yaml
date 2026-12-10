@@ -1,0 +1,19 @@
+# Definition library. Run a file from runs/, not this file.
+config_version: 2
+include:
+  - modules/common.yaml
+  - datasets.yaml
+  - calibrations.yaml
+  - modules/training.yaml
+  - modules/working_point.yaml
+  - modules/fits.yaml
+  - modules/corrections.yaml
+  - modules/systematics.yaml
+  - modules/qa.yaml
+  - modes/bdt_spectrum.yaml
+  - modes/pt_ct.yaml
+  - modes/ct_single.yaml
+  - modes/rad_ct.yaml
+  - modes/pt_single.yaml
+  - modes/topology_spectrum.yaml
+  - presets/paper.yaml

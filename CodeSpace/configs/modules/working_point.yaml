@@ -1,0 +1,28 @@
+working_point:
+  sideband_low: [2.96, 2.98]
+  sideband_high: [3.005, 3.04]
+  min_entries_for_fit: 0
+  max_chi2_ndf: 10
+  performance: false
+  enable_implicit_mt: true
+  use_spectrum: true
+  use_spectrum_override:
+  - centrality_range: [0, 5]
+    use_spectrum: false
+  - centrality_range: [5, 10]
+    use_spectrum: false
+  - centrality_range: [70, 90]
+    use_spectrum: false
+  prefit_sidebands: true
+  save_score_fit_frames: true
+  background_order: auto
+  background_order2_min_delta_chi2: 0.5
+  progress_every: 5
+  period_text: ALICE Run 3 PbPb
+  additional_pave_text: 'Run 3, PbPb #sqrt{#it{s_{NN}}} @ 5.36 TeV'
+  yield_eff_range: [0.5, 0.95]
+  target_cen_range: []
+  target_pt_range: []
+  target_ct_range: []
+  target_rad_ranges: []
+  target_rad_range: []

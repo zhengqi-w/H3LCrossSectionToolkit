@@ -1,0 +1,62 @@
+training:
+  side_band_edges: [2.95, 3.02]
+  mc_pt_bin_var: fPt
+  training_variables: [fDcaV0Daug, fDcaHe, fDcaPi, fCosPA, fNSigmaHe]
+  extra_vars_save_data: [fCentralityFT0C, fDecRad, fAvgClusterSizeHe, fPt, fMassH3L, fIsMatter, fCt, fNSigmaITSHe3]
+  extra_vars_save_mc: [fCentralityFT0C, fDecRad, fAvgClusterSizeHe, fAbsGenPt, fGenCt, fMassH3L, fIsMatter, fCt, fNSigmaITSHe3]
+  test_set_size: 0.5
+  bkg_fraction_max: 6
+  random_state: 42
+  hyperparams:
+    max_depth: 6
+    gamma: 2
+    min_split_loss: 1.5
+    learning_rate: 0.05
+    n_estimators: 800
+    min_child_weight: 3
+    subsample: 0.7
+    colsample_bytree: 0.73
+    tree_method: hist
+    seed: 42
+  use_calibrated_tpc_nsigma: true
+  use_optuna: false
+  optuna:
+    metric: auc
+    direction: maximize
+    n_trials: 20
+    timeout: 300
+    n_jobs: 4
+    max_depth_min: 3
+    max_depth_max: 8
+    learning_rate_min: 0.015
+    learning_rate_max: 0.12
+    n_estimators_min: 300
+    n_estimators_max: 1400
+    n_estimators_step: 100
+    min_child_weight_min: 1.0
+    min_child_weight_max: 10.0
+    subsample_min: 0.6
+    subsample_max: 0.95
+    colsample_bytree_min: 0.6
+    colsample_bytree_max: 1.0
+    gamma_min: 0.0
+    gamma_max: 5.0
+    reg_alpha_min: 0.0
+    reg_alpha_max: 2.0
+    reg_lambda_min: 0.5
+    reg_lambda_max: 5.0
+  npoints_for_effi: 210
+  efficiency_min: 0.29
+  efficiency_max: 0.99
+  make_training_qa: true
+  qa_plot_bins: 100
+  score_efficiency_max_retrain_attempts: 5
+  skip_existing_training_outputs: false
+  target_cen_ranges: []
+  period_weight_mode: full
+  use_training_overrides: false
+  training_overrides: []
+  target_pt_ranges: []
+  target_rad_ranges: []
+  target_ct_ranges: []
+  use_calibrated_its_nsigma: true

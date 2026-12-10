@@ -1,0 +1,9 @@
+extends: ../defaults.yaml
+run:
+  mode: pt_ct
+  periods: [LHC23_PbPb_pass5, LHC24ar_pass3, LHC25_PbPb_pass1]
+  matter: both
+  systematics: false
+training:
+  training_variables: [fDcaV0Daug, fDcaHe, fDcaPi, fCosPA, fNSigmaHe]
+  use_training_overrides: false

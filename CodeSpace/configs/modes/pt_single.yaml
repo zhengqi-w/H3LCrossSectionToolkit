@@ -1,0 +1,22 @@
+# One inner binning vector per line. Settings activate only for the selected mode.
+binning_presets:
+  pt_single_standard:
+    pt_bins_single: [2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 8]
+mode_defaults:
+  pt_single:
+    binning:
+      preset: pt_single_standard
+    selection:
+      basic: ''
+      radius:
+        min: 0.8
+      its_nsigma: 5
+      mc_require_two_body: true
+      dynamic_its_cluster_selection:
+        enable: false
+        tolerance_cm: 0.2
+        layer_mode: all_outer_no_inner
+        daughter_mode: both
+        radius_var: fDecRad
+        he_cluster_var: fITSclusterSizesHe
+        pi_cluster_var: fITSclusterSizesPi

@@ -1,0 +1,14 @@
+# Stable period IDs; inputs are selected once through run.periods.
+datasets:
+  LHC23_PbPb_pass5:
+    data_path: ${H3L_DATA_ROOT}/derived/Hypertriton_2body/LHC23_PbPb_pass5/data/NCrossedRows/AO2D_CustomV0s_HadronPID.root
+    analysisresults_path: ${H3L_DATA_ROOT}/derived/Hypertriton_2body/LHC23_PbPb_pass5/data/NCrossedRows/AnalysisResults_CustomV0s_HadronPID.root
+    mc_path: ${H3L_DATA_ROOT}/derived/Hypertriton_2body/LHC23_PbPb_pass5/mc/LHC25g11_G4list/NCrossedRows/reweighted/AO2D_CustomV0s_combined_reweighted.root
+  LHC24ar_pass3:
+    data_path: ${H3L_DATA_ROOT}/derived/Hypertriton_2body/LHC24ar_pass3/data/AO2D_CustomV0s_HadronPID.root
+    analysisresults_path: ${H3L_DATA_ROOT}/derived/Hypertriton_2body/LHC24ar_pass3/data/AnalysisResults_CustomV0s_HadronPID.root
+    mc_path: ${H3L_DATA_ROOT}/derived/Hypertriton_2body/LHC24ar_pass3/mc/LHC26e5_G4list/reweighted/AO2D_combined_reweighted.root
+  LHC25_PbPb_pass1:
+    data_path: ${H3L_DATA_ROOT}/derived/Hypertriton_2body/LHC25_PbPb_pass1/data/AO2D_CustomV0s_HadronPID.root
+    analysisresults_path: ${H3L_DATA_ROOT}/derived/Hypertriton_2body/LHC25_PbPb_pass1/data/AnalysisResults_CustomV0s_HadronPID.root
+    mc_path: ${H3L_DATA_ROOT}/derived/Hypertriton_2body/LHC25_PbPb_pass1/mc/LHC26e6_G4list/reweighted/AO2D_combined_reweighted.root

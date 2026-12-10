@@ -1,0 +1,456 @@
+{
+  "schema_version": 1,
+  "canonical_reweight": "resources/reweight/ReweightFunc.root",
+  "notes": [
+    "The canonical workflow reweight snapshot and the explicit Paper WP spectrum are distributed.",
+    "AO2D, event-loss files and absorption trees are external inputs.",
+    "Hashes identify the migration snapshot; they do not establish upstream licensing."
+  ],
+  "resources": [
+    {
+      "path": "resources/reference/BGBW_params_OO/H3l_BGBW_fit_params.txt",
+      "size": 84,
+      "sha256": "9e1cb9604e2922271092804e606219cd162fdad65c7c417e54ec12827a57e176"
+    },
+    {
+      "path": "resources/reference/BGBW_params_OO/Ka_Sum_BGBW_fit_params_0.00_100.00.txt",
+      "size": 243,
+      "sha256": "e771de8050f284b181fdb3a7687a4d574a6845945b4b04986a1436fb079e3cb1"
+    },
+    {
+      "path": "resources/reference/BGBW_params_OO/Ka_Sum_BGBW_fit_params_0.00_5.00.txt",
+      "size": 242,
+      "sha256": "87a200336430bb657dd021882e20c337badc42fd1aeca5999badb4da09934bc6"
+    },
+    {
+      "path": "resources/reference/BGBW_params_OO/Ka_Sum_BGBW_fit_params_10.00_20.00.txt",
+      "size": 243,
+      "sha256": "046a5d13875158608fc4074230341502c8618c196c5604bc21f39650968f672d"
+    },
+    {
+      "path": "resources/reference/BGBW_params_OO/Ka_Sum_BGBW_fit_params_20.00_30.00.txt",
+      "size": 243,
+      "sha256": "8353d7de101ec62ec10f2ba5b996a200c4f5bc0be88b31f47143824dfa77f4ed"
+    },
+    {
+      "path": "resources/reference/BGBW_params_OO/Ka_Sum_BGBW_fit_params_30.00_40.00.txt",
+      "size": 244,
+      "sha256": "f32d3e27bae4bff0cbb901e7e20d833171831ed5ba21c35f914bf2d3ee7b7686"
+    },
+    {
+      "path": "resources/reference/BGBW_params_OO/Ka_Sum_BGBW_fit_params_40.00_50.00.txt",
+      "size": 244,
+      "sha256": "c34b020fc063e02e90b022103f409bfc0f602f79aef6da8209f1f8add27792d5"
+    },
+    {
+      "path": "resources/reference/BGBW_params_OO/Ka_Sum_BGBW_fit_params_5.00_10.00.txt",
+      "size": 243,
+      "sha256": "8e70ae4f85906a9a747cbbf3b949cecd80cddb7c702f08b98426b399f8829a57"
+    },
+    {
+      "path": "resources/reference/BGBW_params_OO/Ka_Sum_BGBW_fit_params_50.00_60.00.txt",
+      "size": 241,
+      "sha256": "ae5602f31f38dfef612663d0861202909791935e4d78848dd87aac4d48a2d008"
+    },
+    {
+      "path": "resources/reference/BGBW_params_OO/Ka_Sum_BGBW_fit_params_60.00_70.00.txt",
+      "size": 235,
+      "sha256": "4b25033f36f1f4e3fa8f43ba1f26ae521e74484f603c360f7c512d59a8256b9a"
+    },
+    {
+      "path": "resources/reference/BGBW_params_OO/Ka_Sum_BGBW_fit_params_70.00_80.00.txt",
+      "size": 236,
+      "sha256": "7aed17eb9f4ae21167afd3aa95fb4dfa3897995b301b23c3c598da78da6c4c5b"
+    },
+    {
+      "path": "resources/reference/BGBW_params_OO/Ka_Sum_BGBW_fit_params_80.00_90.00.txt",
+      "size": 236,
+      "sha256": "e79e6219136d4cdb135169311c64e50889878229df951d32f898db9515fa8226"
+    },
+    {
+      "path": "resources/reference/BGBW_params_OO/Ka_Sum_BGBW_fit_params_90.00_100.00.txt",
+      "size": 239,
+      "sha256": "745947f6f8cb9ce177acbe8305f42b858eb9eeb090eed97f36c2cf5eb82e554e"
+    },
+    {
+      "path": "resources/reference/BGBW_params_OO/Pi_Sum_BGBW_fit_params_0.00_100.00.txt",
+      "size": 214,
+      "sha256": "8456ca3ceb4514033e159aba8fe9a6a0bf12e04e71a35b18999565facbd94008"
+    },
+    {
+      "path": "resources/reference/BGBW_params_OO/Pi_Sum_BGBW_fit_params_0.00_5.00.txt",
+      "size": 234,
+      "sha256": "0340a2a128b95655d90f1fa1e248d5785f074b756bad193e8116ac945d31015a"
+    },
+    {
+      "path": "resources/reference/BGBW_params_OO/Pi_Sum_BGBW_fit_params_10.00_20.00.txt",
+      "size": 236,
+      "sha256": "834f4cc6c9df3556553ed416c07bdc16cd839b9695676b5a7b725940155a2431"
+    },
+    {
+      "path": "resources/reference/BGBW_params_OO/Pi_Sum_BGBW_fit_params_20.00_30.00.txt",
+      "size": 236,
+      "sha256": "9df647f8416abec98daf70e4147e14340ed8e026f3fb3e3ffbcb63c2d9d5b357"
+    },
+    {
+      "path": "resources/reference/BGBW_params_OO/Pi_Sum_BGBW_fit_params_30.00_40.00.txt",
+      "size": 235,
+      "sha256": "d21fd14aeba5497443a6a81cacaf2bdf6f77b55fccbdf64c252f7eef9331e9b7"
+    },
+    {
+      "path": "resources/reference/BGBW_params_OO/Pi_Sum_BGBW_fit_params_40.00_50.00.txt",
+      "size": 212,
+      "sha256": "253222ebf1aa84a829f17fdae3eff48f34c8337562747b47b8d1b2be74540ad7"
+    },
+    {
+      "path": "resources/reference/BGBW_params_OO/Pi_Sum_BGBW_fit_params_5.00_10.00.txt",
+      "size": 234,
+      "sha256": "51ace2a5764e4f72675e0670c365c1ab09e86370c63f280a85a4f55441f1f806"
+    },
+    {
+      "path": "resources/reference/BGBW_params_OO/Pi_Sum_BGBW_fit_params_50.00_60.00.txt",
+      "size": 213,
+      "sha256": "d6c5f80d89a890ca44831c145525a2c76d3f7387206545c2b7722f779779d18d"
+    },
+    {
+      "path": "resources/reference/BGBW_params_OO/Pi_Sum_BGBW_fit_params_60.00_70.00.txt",
+      "size": 217,
+      "sha256": "b1a112ee3c021ac5af92f5c6c635c739b5abc38226d3bdb91c8fdd79906914cb"
+    },
+    {
+      "path": "resources/reference/BGBW_params_OO/Pi_Sum_BGBW_fit_params_70.00_80.00.txt",
+      "size": 216,
+      "sha256": "992f09c0fa5522b3443da2312b0b36deabd97899cf510b2576bfe8f8621c2cb8"
+    },
+    {
+      "path": "resources/reference/BGBW_params_OO/Pi_Sum_BGBW_fit_params_80.00_90.00.txt",
+      "size": 220,
+      "sha256": "f654cebb5115a51dbc8b8f301e5b34f34e817f04854a74dc80253d1a6056e0a3"
+    },
+    {
+      "path": "resources/reference/BGBW_params_OO/Pi_Sum_BGBW_fit_params_90.00_100.00.txt",
+      "size": 221,
+      "sha256": "8ffc79b44a38e4ec3e59ddfea461a2a59c7a1423ee0f8dd790a23421a4f96419"
+    },
+    {
+      "path": "resources/reference/BGBW_params_OO/Pr_Sum_BGBW_fit_params_0.00_100.00.txt",
+      "size": 242,
+      "sha256": "7fa686e2371badc601240c24508c994a263500dbdd1941d0f53107d5562d6e26"
+    },
+    {
+      "path": "resources/reference/BGBW_params_OO/Pr_Sum_BGBW_fit_params_0.00_5.00.txt",
+      "size": 219,
+      "sha256": "7cbc467509b1c67d344288eed5b637b6e3fe1c81c12f007cf9d0ed6dc0339de4"
+    },
+    {
+      "path": "resources/reference/BGBW_params_OO/Pr_Sum_BGBW_fit_params_10.00_20.00.txt",
+      "size": 242,
+      "sha256": "530bcc50cb4f5eaf5602d2554e8922d520021eaa323bf5d719b877aba87460fb"
+    },
+    {
+      "path": "resources/reference/BGBW_params_OO/Pr_Sum_BGBW_fit_params_20.00_30.00.txt",
+      "size": 242,
+      "sha256": "0c99494baacb69caf6b2d450706157e2f2e6c6648998af783f69cbaa7828ba5a"
+    },
+    {
+      "path": "resources/reference/BGBW_params_OO/Pr_Sum_BGBW_fit_params_30.00_40.00.txt",
+      "size": 242,
+      "sha256": "f5eeb5ced93fbd54349e9ca7f0fe054796be89ae5ad6168ae3eefc45c0b0978b"
+    },
+    {
+      "path": "resources/reference/BGBW_params_OO/Pr_Sum_BGBW_fit_params_40.00_50.00.txt",
+      "size": 242,
+      "sha256": "4299e24d21bb2917f12b8d098b98f5c2c6efa251285f9015117d293942964cf3"
+    },
+    {
+      "path": "resources/reference/BGBW_params_OO/Pr_Sum_BGBW_fit_params_5.00_10.00.txt",
+      "size": 242,
+      "sha256": "bfdfe35692eb7756fea1ba49035d1c8f482f0f82925e4d3e4f0a5304d7f0853d"
+    },
+    {
+      "path": "resources/reference/BGBW_params_OO/Pr_Sum_BGBW_fit_params_50.00_60.00.txt",
+      "size": 241,
+      "sha256": "6ed8827ac4e33ce0940d0e12979573445b04cf508f041a65b0067eb6aea56dbc"
+    },
+    {
+      "path": "resources/reference/BGBW_params_OO/Pr_Sum_BGBW_fit_params_60.00_70.00.txt",
+      "size": 243,
+      "sha256": "009b27e0041116d2bece78eccb046c7e6a15924754d0892943ea134172843151"
+    },
+    {
+      "path": "resources/reference/BGBW_params_OO/Pr_Sum_BGBW_fit_params_70.00_80.00.txt",
+      "size": 244,
+      "sha256": "6a052ea142a4e00e19484198122c490dcec5befa9e7b9f1238dc55bba0d3ad07"
+    },
+    {
+      "path": "resources/reference/BGBW_params_OO/Pr_Sum_BGBW_fit_params_80.00_90.00.txt",
+      "size": 244,
+      "sha256": "d46d158ee543a02d52d544879a1afab39bc3980146d7f5c429015d7c69d4e548"
+    },
+    {
+      "path": "resources/reference/BGBW_params_OO/Pr_Sum_BGBW_fit_params_90.00_100.00.txt",
+      "size": 244,
+      "sha256": "ee17fba4b537664f76db1cf9091281dac35e4cc6292d2f9f2b5b25a741c77166"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/AntiDeuteron_BGBW_fit_params_0.00_5.00.txt",
+      "size": 1122,
+      "sha256": "f57386b8a96cfa908393ec1b244b5ad18fc58180bd7826976e32c881736a0f74"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/AntiDeuteron_BGBW_fit_params_10.00_20.00.txt",
+      "size": 1125,
+      "sha256": "5b916904d7366cd1e9dfbbc0d5552a874e446af72c352f606f01d776d8d052c9"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/AntiDeuteron_BGBW_fit_params_20.00_30.00.txt",
+      "size": 1122,
+      "sha256": "05cd86e55951a5f92ff4e578b8b8a2546aa58bc778bb60339bf5433188fc80ea"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/AntiDeuteron_BGBW_fit_params_30.00_40.00.txt",
+      "size": 1121,
+      "sha256": "eaf4444246d6805bf9e81ebf8ba67f49f8ed9a3a488e81a9aca325c8da8d950e"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/AntiDeuteron_BGBW_fit_params_40.00_50.00.txt",
+      "size": 1125,
+      "sha256": "b3d8482666cbaac9b991a5e0740f96b85d5ff9a805d56801ed22ddd1be456785"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/AntiDeuteron_BGBW_fit_params_5.00_10.00.txt",
+      "size": 1124,
+      "sha256": "dd684c8a589e4b204a2aabe9d8d60a7dec1c9586ae06bbed76926331766177be"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/AntiDeuteron_BGBW_fit_params_50.00_60.00.txt",
+      "size": 1121,
+      "sha256": "f86ca5cf51a290c64ffac0c27d79344061fba73d850ef7ab0a769c8e82d4710f"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/AntiDeuteron_BGBW_fit_params_60.00_70.00.txt",
+      "size": 1121,
+      "sha256": "e77b159d4bb547333fb4c39751fb96dd6d47b58c496d1f0680784f50baaec98b"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/AntiDeuteron_BGBW_fit_params_70.00_80.00.txt",
+      "size": 1116,
+      "sha256": "0a98433f4912e6893d18f939e4c086e18bb6253aa07cc8ab0828a9ae43215513"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/AntiDeuteron_BGBW_fit_params_80.00_90.00.txt",
+      "size": 1116,
+      "sha256": "1c029038c148ee00b0d2d885d4db8a250446fe001e742b577177cc9b73c0b631"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/AntiDeuteron_BGBW_fit_params_summary.txt",
+      "size": 1584,
+      "sha256": "628264feb8b7ddc377de22c6f34f969f93ff03f09ecb5dba76d330f3fb7bd815"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/AntiHe3_BGBW_fit_params_0.00_5.00.txt",
+      "size": 1154,
+      "sha256": "b757d60217be82c321e5f9b2aeb839e679505757b744cf3c510f02798fd82dbe"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/AntiHe3_BGBW_fit_params_10.00_30.00.txt",
+      "size": 1150,
+      "sha256": "60f4e09cc1fb973a7bfbecf020b659b28a4e97ba8332b07a983be64ba705beec"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/AntiHe3_BGBW_fit_params_30.00_50.00.txt",
+      "size": 1151,
+      "sha256": "642a1b11031f4feafccce189e66d90ce00c0fd1228bbac519e6f5a3f087c7975"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/AntiHe3_BGBW_fit_params_5.00_10.00.txt",
+      "size": 1155,
+      "sha256": "aae9943c231d4d7d39ad4aa757790c4c5b674a49422032fbd07b6fb547653408"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/AntiHe3_BGBW_fit_params_50.00_90.00.txt",
+      "size": 1155,
+      "sha256": "abfed8947febbb54023a700a3c136388011fe325ce18c6e232bb23802be2e5b5"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/AntiHe3_BGBW_fit_params_summary.txt",
+      "size": 857,
+      "sha256": "06b438a92b5c85e90d8b262310a51836cf18f0f4e297575c65bf6d1c11114a3c"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/Combined_PiKaPr_BGBW_fit_params_0.00_5.00.txt",
+      "size": 591,
+      "sha256": "e1b8afe4d5e053b905c011de38137707a67340ea786907789247b3b81ab9bddb"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/Combined_PiKaPr_BGBW_fit_params_10.00_20.00.txt",
+      "size": 593,
+      "sha256": "1f1e44d128518d0ce110f88f90be1e35007d2717bd8f3986503973e70c74f12e"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/Combined_PiKaPr_BGBW_fit_params_20.00_30.00.txt",
+      "size": 592,
+      "sha256": "76284c0f7832b7415d11508371d38ccab7a125301d11b390bdecb97342920bce"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/Combined_PiKaPr_BGBW_fit_params_30.00_40.00.txt",
+      "size": 592,
+      "sha256": "0bd10f9a2e35a39625a7e7ddc5de649d06fd87f6e9a595e102c8bf2e0e91fca2"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/Combined_PiKaPr_BGBW_fit_params_40.00_50.00.txt",
+      "size": 592,
+      "sha256": "90c4fbf0915b70c6f226e839edbfb124c0f3cc241cc7c42739e8fd5a9026fd85"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/Combined_PiKaPr_BGBW_fit_params_5.00_10.00.txt",
+      "size": 592,
+      "sha256": "6f923e2206db5d0aaead8f2bfffbda5da732e212c4016f927ebbc21336507d71"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/Combined_PiKaPr_BGBW_fit_params_50.00_60.00.txt",
+      "size": 591,
+      "sha256": "662d0927691b24e1cda8f765edc88e0cd976717e261bcf28febc180a902b1ae6"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/Combined_PiKaPr_BGBW_fit_params_60.00_70.00.txt",
+      "size": 594,
+      "sha256": "3c75a38bc1338af37445a3e9dad861913eb73cc486581837672b66d86203ffe0"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/Combined_PiKaPr_BGBW_fit_params_70.00_80.00.txt",
+      "size": 594,
+      "sha256": "891302c03f331c4961f3254452d145fd784ab3f5565ecc08566197ec0c2984e2"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/Combined_PiKaPr_BGBW_fit_params_80.00_90.00.txt",
+      "size": 594,
+      "sha256": "8368be47d1a23998b011e483eab25e57a018b8a9777c1d1f987579006817b568"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/Combined_PiKaPr_BGBW_fit_params_summary.txt",
+      "size": 1074,
+      "sha256": "be760405e9b97dff5c972752aa63b5c041d1196e6bca050c5c39f924c0906d41"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/Deuteron_BGBW_fit_params_0.00_5.00.txt",
+      "size": 1116,
+      "sha256": "cb9faca36318aab97fb25d07eb0b653ba604d58174209976f7d13c2336b7dd37"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/Deuteron_BGBW_fit_params_10.00_20.00.txt",
+      "size": 1116,
+      "sha256": "48c005f09164ae8c9c9077147000a828ddcdf7d2b90d363fd46c5fa4cc6b5f83"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/Deuteron_BGBW_fit_params_20.00_30.00.txt",
+      "size": 1113,
+      "sha256": "3993b7941d58fcba835ce098727593ef0e015dd9aee1e2545f965bb7ac1fc81e"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/Deuteron_BGBW_fit_params_30.00_40.00.txt",
+      "size": 1115,
+      "sha256": "d11a1a676097b30dbbe78929e0c2035f2e2d9f216788e66abd8d765cf0e0cf61"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/Deuteron_BGBW_fit_params_40.00_50.00.txt",
+      "size": 1115,
+      "sha256": "656c039ee69b264ea7e45a54b85d9678cc2cc47cd78326f0dc9ff06813c9d565"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/Deuteron_BGBW_fit_params_5.00_10.00.txt",
+      "size": 1114,
+      "sha256": "18a4391ee5e2436b628368bee0121b63dbfb047b15ebba5e6214509f2e391c03"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/Deuteron_BGBW_fit_params_50.00_60.00.txt",
+      "size": 1113,
+      "sha256": "12495d9d3a46e2de552f053c2bf06697c6391f46f8e3244dedf76cc91b5b08e3"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/Deuteron_BGBW_fit_params_60.00_70.00.txt",
+      "size": 1110,
+      "sha256": "b1410995d8dccb572f16b86ae7502cc27ca1cb50e8dd971209e71623253237f1"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/Deuteron_BGBW_fit_params_70.00_80.00.txt",
+      "size": 1110,
+      "sha256": "4ceb463c7ee3e0ccf99e9fbb33d85fbf43f0dd8f563e5926b84f8849ecce82f3"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/Deuteron_BGBW_fit_params_80.00_90.00.txt",
+      "size": 1111,
+      "sha256": "3ea3e4a8b2bc6907b9701dc9730b17270cb714b01f46d5e8bf2fb7a8026e4551"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/Deuteron_BGBW_fit_params_summary.txt",
+      "size": 2445,
+      "sha256": "5c4c3ba5961450f25c01ad96428a056a0efd5d2a881c02338df19d2e6f440e68"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/He3_BGBW_fit_params_0.00_5.00.txt",
+      "size": 1146,
+      "sha256": "22b0c44df3fcae92bbd2acfa8abdf9ef366e9650120a289c51246ff8797eb803"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/He3_BGBW_fit_params_10.00_30.00.txt",
+      "size": 1141,
+      "sha256": "312d34402d259914799cef8a36be4ca0e1f0e9c9c1042c6f6316e99182b912a3"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/He3_BGBW_fit_params_30.00_50.00.txt",
+      "size": 1143,
+      "sha256": "227f0faabd0e8449f0bb6f3132aee20bd791afa73ca5a88220bd38e195186cc1"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/He3_BGBW_fit_params_5.00_10.00.txt",
+      "size": 1147,
+      "sha256": "d45d0eef718deedcefae76d8586761a067a11cb366eb6c730fc82afa25909bc9"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/He3_BGBW_fit_params_50.00_90.00.txt",
+      "size": 1147,
+      "sha256": "0a378c1063a1532a0dfb369b91f96a691ead38698aa3f831d5330840a3904a43"
+    },
+    {
+      "path": "resources/reference/BGBW_params_PbPb_Run2/He3_BGBW_fit_params_summary.txt",
+      "size": 1061,
+      "sha256": "e10b5923cdd577c7b7d010dfd94ee46a56ca751f2482ffa294aeb5f2c3bd26aa"
+    },
+    {
+      "path": "resources/reweight/PaperBGBW.provenance.json",
+      "size": 32816,
+      "sha256": "11131af6ef279322aa2810f2827c6c3f9e843283a5297c9d74d553b28d3798da"
+    },
+    {
+      "path": "resources/reweight/PaperBGBW.root",
+      "size": 89972,
+      "sha256": "9b8aafc4d5d332e05afa7607cdeb22a1e73be7d324bf6d6288c47ca6bf77dd31"
+    },
+    {
+      "path": "resources/reweight/PaperBGBW60to90.provenance.json",
+      "size": 1725,
+      "sha256": "44122950ced9d14d99c9db29ebb1820613bf3e1ac4bb0e2e9f9202a54f376198"
+    },
+    {
+      "path": "resources/reweight/PaperBGBW60to90.root",
+      "size": 99937,
+      "sha256": "94214bd67f86fd7cb41fbb4618766b47c46f90ba9aafba02dd8e30c7a5bd5938"
+    },
+    {
+      "path": "resources/reweight/ReweightFunc.root",
+      "size": 38317,
+      "sha256": "6e396343fdc28bc7b58556612d0fa1729a4c2968f3b0b7a9c426f69e9791a467"
+    },
+    {
+      "path": "third_party/alipwg/AliPWGFunc.cxx",
+      "size": 28485,
+      "sha256": "d7ba1efbb05c6b2b740042532f2bc18938805b99c3075c3177874700e98e8fb4"
+    },
+    {
+      "path": "third_party/alipwg/AliPWGFunc.h",
+      "size": 7368,
+      "sha256": "0c15292190e8fec8d9dcd73f369515f698442814b23f1885fc121cf841e5c4b5"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+#pragma once
+
+#include "h3l/analysis/WorkflowRunner.h"
+
+#include "h3l/corrections/BinnedCorrections.h"
+#include "h3l/corrections/FrozenAbsorptionReplay.h"
+#include "h3l/analysis/IntegratedYield.h"
+#include "h3l/fitting/SignalExtraction.h"
+#include "h3l/plotting/Plots.h"
+#include "h3l/plotting/MeanPt.h"
+#include "h3l/plotting/MergedSpectra.h"
+#include "h3l/plotting/MassFitOverview.h"
+#include "h3l/qa/ChecksConfig.h"
+
+#include <ROOT/RDataFrame.hxx>
+#include <RooMsgService.h>
+#include <RooPlot.h>
+#include <TCanvas.h>
+#include <TBox.h>
+#include <TChain.h>
+#include <TClass.h>
+#include <TDirectory.h>
+#include <TFile.h>
+#include <TF1.h>
+#include <TFitResultPtr.h>
+#include <TGraphErrors.h>
+#include <TGraphAsymmErrors.h>
+#include <TH1D.h>
+#include <TH2D.h>
+#include <TKey.h>
+#include <TMath.h>
+#include <TMemFile.h>
+#include <TLegend.h>
+#include <TLine.h>
+#include <TLatex.h>
+#include <TPaveText.h>
+#include <TTree.h>
+#include <TTreeFormula.h>
+#include <TStyle.h>
+
+#include "third_party/alipwg/AliPWGFunc.h"
+
+#include <algorithm>
+#include <array>
+#include <atomic>
+#include <cctype>
+#include <cstdint>
+#include <cmath>
+#include <filesystem>
+#include <fstream>
+#include <iomanip>
+#include <iostream>
+#include <limits>
+#include <map>
+#include <mutex>
+#include <memory>
+#include <random>
+#include <sstream>
+#include <stdexcept>
+#include <string>
+#include <tuple>
+#include <unordered_map>
+#include <vector>

@@ -1,0 +1,37 @@
+Collision system: Pb-Pb
+sqrt(sNN): 5.02 TeV
+Particle: Deuteron
+Centrality: [70, 80]
+Function: Boltzmann-Gibbs blast-wave
+Source: Phys. Rev. C 107, 064904 (2023)
+DOI: 10.1103/PhysRevC.107.064904
+ROOT source: /Users/zhengqingwang/Downloads/pTspectra.root
+ROOT source SHA256: 35dc79f814365d597743a725537a984a198c9970d22e96521dc0858072a47945
+ROOT object: dSpectra_fits_8
+Fit range (GeV/c): [0, 6.5]
+Fit statistics:
+  chi2 = 7.59509336878
+  ndf = 9
+  chi2_ndf = 0.843899263198
+Parameters:
+  mass = 1.87561 +/- 0 GeV/c^2
+  beta_max = 0.463723529321 +/- 0.0558372066731
+  T = 0.2810042475 +/- 0.00473934646574 GeV
+  n = 1.16957733715 +/- 0.954303636283
+  norm = 7.19708608278 +/- 1.0004298343
+ROOT parameter names:
+  p0 = mass
+  p1 = #beta
+  p2 = temp
+  p3 = n
+  p4 = norm
+Parameter limits:
+  p0 = [1.87561, 1.87561]
+  p1 = [0.2, 0.95]
+  p2 = [0.03, 0.3]
+  p3 = [0.2, 1.4]
+  p4 = [0, 0]
+Notes:
+  Values and uncertainties are copied verbatim from the serialized TF1.
+  beta_max is parameter 1; its original ROOT name is #beta.
+  norm is function-convention dependent and should not be compared across implementations.

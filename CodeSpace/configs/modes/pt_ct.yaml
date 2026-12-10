@@ -1,0 +1,46 @@
+# One inner binning vector per line. Settings activate only for the selected mode.
+binning_presets:
+  pt_ct_standard:
+    pt_bins: [2, 3, 3.5, 4, 5.5, 6.5, 8]
+    ct_bins_by_pt:
+    - [1, 2.2, 3.5, 5.2, 7.5, 11, 18, 35]
+    - [1, 2.2, 3.5, 5.2, 7.5, 11, 18, 35]
+    - [1, 2.2, 3.5, 5.2, 7.5, 11, 18, 35]
+    - [1, 2.6, 4.6, 7.5, 12, 20, 35]
+    - [1, 2.6, 4.6, 8, 15, 35]
+    - [1, 3, 6, 12, 35]
+  pt_ct_fine:
+    pt_bins: [2, 2.5, 3, 3.5, 4, 4.8, 5.5, 8]
+    ct_bins_by_pt:
+    - [1, 2.2, 3.5, 5.2, 7.5, 11, 18, 35]
+    - [1, 2.2, 3.5, 5.2, 7.5, 11, 18, 35]
+    - [1, 1.8, 2.6, 3.5, 4.8, 6.5, 10, 18, 35]
+    - [1, 1.8, 2.6, 3.5, 4.8, 6.5, 10, 18, 35]
+    - [1, 1.8, 2.6, 3.5, 4.6, 6.2, 9, 15, 35]
+    - [1, 1.8, 2.6, 3.5, 4.6, 6.2, 9, 15, 35]
+    - [1, 2.6, 4.6, 8, 15, 35]
+mode_defaults:
+  pt_ct:
+    binning:
+      preset: pt_ct_standard
+    selection:
+      basic: ''
+      radius:
+        min: 0.8
+      its_nsigma: 5
+      mc_require_two_body: true
+      dynamic_its_cluster_selection:
+        enable: false
+        tolerance_cm: 0.2
+        layer_mode: all_outer_no_inner
+        daughter_mode: both
+        radius_var: fDecRad
+        he_cluster_var: fITSclusterSizesHe
+        pi_cluster_var: fITSclusterSizesPi
+    analysis:
+      mode_profiles:
+        pt_ct:
+          dimensions: [pt, ct]
+          additional_data_selection: ''
+          centrality_selection: ''
+          add_absorption_correction: false

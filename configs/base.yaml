@@ -1,0 +1,33 @@
+# Shared input routing, charge defaults and detector-response calibration.
+run:
+  periods: [LHC25_PbPb_pass1]
+  charge: both
+datasets:
+  LHC25_PbPb_pass1:
+    data_path: ${HYPER_INPUTS}/data/AO2D_LHC25PbPb_Pass1_CustomV0s.root
+    mc_path: ${HYPER_INPUTS}/mc/AO2D_LHC26e6_G4list_0_90_reweighted.root
+    analysisresults_path: ${HYPER_INPUTS}/data/AnalysisResults_LHC25PbPb_Pass1_CustomsV0s.root
+  LHC24ar_pass3:
+    data_path: ${HYPER_INPUTS}/data/AO2D_LHC24ar_Pass3_CustomV0s.root
+    mc_path: ${HYPER_INPUTS}/mc/AO2D_LHC26e5_G4list_0_90_reweighted.root
+    analysisresults_path: ${HYPER_INPUTS}/data/AnalysisResults_LHC24ar_Pass3_CustomsV0s.root
+  LHC23_PbPb_pass5:
+    data_path: ${HYPER_INPUTS}/data/AO2D_LHC23PbPb_Pass5_CustomV0s.root
+    mc_path: ${HYPER_INPUTS}/mc/AO2D_LHC25g11_G4list_0_90_reweighted.root
+    analysisresults_path: ${HYPER_INPUTS}/data/AnalysisResults_LHC23PbPb_Pass5_CustomsV0s.root
+native:
+  common:
+    path:
+      mc_file_for_absorption: ${HYPER_INPUTS}/absorptiontrees/absorption_tree_x1.5.root
+      event_signal_loss_file: ${HYPER_INPUTS}/mc/AnalysisResults_LHC25g11_G4list_EventLoss.root
+  fit: {signal_fit_func: dscb, bkg_fit_func: pol2}
+scan:
+  hazard: ${CROSS_SECTION_HAZARD}
+  hazard_sha256: b17a9f5bd09f791879ad6fc669d630c4409d33da7f6be728007dffa6390a44f9
+  fraction: [0.25, 8, 0.125]
+  lifetime_ps: [160, 360, 2]
+  reference_tau_ps: 263.2
+  event_hist: hyper-reco-task/hCentFT0C
+  centrality: [0, 90]
+  gen_pt: [2, 8]
+  gen_abs_y_max: 1

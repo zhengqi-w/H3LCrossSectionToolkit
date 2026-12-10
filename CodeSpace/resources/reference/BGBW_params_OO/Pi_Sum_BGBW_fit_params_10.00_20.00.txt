@@ -1,0 +1,14 @@
+Particle: Pi
+Charge: Sum
+Centrality: [10.0, 20.0]
+Fit range: 0.2 2.5
+Function: BlastWave Sum Pi
+Chi2: 39.2382
+NDF: 25
+Prob: 0.0348642
+Parameters:
+  mass = 0.139
+  beta_max = 0.9239134492
+  T = 0.1
+  n = 1.586391521
+  norm = 80.73822634

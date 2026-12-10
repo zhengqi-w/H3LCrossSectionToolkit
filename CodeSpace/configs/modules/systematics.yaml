@@ -1,0 +1,30 @@
+systematics:
+  random_seed: 40
+  syst_ntrails: 200
+  syst_thrashold_chi2ndf: 10
+  syst_thrashold_significance: 0
+  syst_bdt_score_npoints: 20
+  syst_bkg_funcs: [expo, pol1, pol2, pol3, pol4]
+  syst_signal_funcs: [gaus, dscb]
+  syst_absorption_files: ['${H3L_ABSORPTION_ROOT}/absorption_tree_x1.root', '${H3L_ABSORPTION_ROOT}/absorption_tree_x1.5.root',
+    '${H3L_ABSORPTION_ROOT}/absorption_tree_x2.root', '${H3L_ABSORPTION_ROOT}/absorption_tree_x2.5.root', '${H3L_ABSORPTION_ROOT}/absorption_tree_x3.root',
+    '${H3L_ABSORPTION_ROOT}/absorption_tree_x3.5.root', '${H3L_ABSORPTION_ROOT}/absorption_tree_x4.root', '${H3L_ABSORPTION_ROOT}/absorption_tree_x4.5.root',
+    '${H3L_ABSORPTION_ROOT}/absorption_tree_x5.root']
+  syst_absorption_file_labels: [x1.0, x1.5, x2.0, x2.5, x3.0, x3.5, x4.0, x4.5, x5.0]
+  absorption_length: 0.5
+  branching_ratio_fractional_uncertainty: 0.08
+  n_bins_for_fit: 50
+  n_trails_for_integral_syst: 1000
+  n_combinations_for_integral_syst_extrapolation: 1000
+  reject_integral_fit_func_by_chi2: true
+  integral_fit_func_max_chi2ndf: -1
+  integral_fit_func_fallback_fraction: 0.1
+  integral_gauss_fit_max_chi2ndf: 3
+  per_ptbin_gauss_fit_max_chi2ndf: 3
+  integral_extrap_toy_max_chi2ndf: -1
+  integral_stat_fitcov_max_fraction: 0.08
+  integral_fit_range: [0, 10]
+  integrated_yield_range: [0, 100]
+  integral_lowpt_max_factor: 10
+  integral_fit_use_minos_errors: true
+  integral_fit_funcs: [fBGBW, fLevi, fBoltzmann]

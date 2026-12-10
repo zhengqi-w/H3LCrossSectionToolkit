@@ -1,0 +1,1188 @@
+{
+  "schema_version": 1,
+  "asset": "resources/reweight/PaperBGBW.root",
+  "asset_sha256": "9b8aafc4d5d332e05afa7607cdeb22a1e73be7d324bf6d6288c47ca6bf77dd31",
+  "source": {
+    "path_relative_to_toolkit": "../Outputs/LHC23_PbPb_pass5_LHC24ar_pass3_LHC25_PbPb_pass1_Paper/bdt_spectrum/both/spectrum.root",
+    "sha256": "ac151136fce44ebab97e9a4dc09bb662483c67926f8eaf9301200f2950409e67",
+    "size_bytes": 84008821,
+    "kind": "stored historical Paper nominal BGBW functions, no refit"
+  },
+  "normalization": {
+    "quantity": "d2N/(dpT dy), per event and per species (matter/antimatter average)",
+    "input_species": "both",
+    "source_correction_factors": {
+      "branching_ratio": 0.25,
+      "delta_rapidity": 2.0,
+      "matter_ratio": 2.0
+    },
+    "source_correction_evidence": "../Outputs/LHC23_PbPb_pass5_LHC24ar_pass3_LHC25_PbPb_pass1_Paper/bdt_spectrum/both/corrections_all.csv",
+    "wp_expected_count_formula": "Integral(spectrum, pt_min, pt_max) * N_events * MC_acceptance_efficiency * 0.25 * 2.0 * 2.0 before scan BDT efficiency",
+    "rescaling_applied": false
+  },
+  "serialization": {
+    "method": "Read persisted nominal TF1, Clone to BlastWave_<centrality_min>_<centrality_max>, Write to top-level TFile keys. No refit, SetParameters, SetNpx, or explicit TF1::Save call.",
+    "representation": "Persisted TF1 sampled representation from reference (Npx 1200, no TFormula); portable consumption requires ROOT only.",
+    "validation_process": "New Python process opened output and source afresh, imported ROOT and PyYAML only; no AliPWGFunc or analysis library loaded.",
+    "root_version": "6.38.04",
+    "interpolation_note": "Preserves stored source evaluator exactly. Does not assert exact equality to an unavailable live C++ callback between stored samples."
+  },
+  "validation": {
+    "verdict": "exact equality to persisted source",
+    "functions": 9,
+    "dense_points_per_function": 10001,
+    "total_dense_points": 90009,
+    "pt_bin_integral_count": 71,
+    "binning_source": "configs/modes/bdt_spectrum.yaml:binning_presets.paper_spectrum",
+    "point_and_integral_exact_equal": true,
+    "all_configured_bin_integrals_finite_positive": true,
+    "tolerance_comparison_used": false,
+    "scientific_scope": "Input fidelity and WP-format completeness only; no data/MC run, fit, or physical-quality claim."
+  },
+  "functions": [
+    {
+      "centrality": [
+        0,
+        5
+      ],
+      "source_object": "cen_0_5/integral_yield/f_integral_nominal",
+      "output_object": "BlastWave_0_5",
+      "parameters": [
+        {
+          "index": 0,
+          "name": "mass",
+          "value": 2.991,
+          "error": 0.0
+        },
+        {
+          "index": 1,
+          "name": "#beta",
+          "value": 0.8623821514614026,
+          "error": 0.0015574355389487704
+        },
+        {
+          "index": 2,
+          "name": "temp",
+          "value": 0.0937309303137,
+          "error": 0.0
+        },
+        {
+          "index": 3,
+          "name": "n",
+          "value": 0.503356975384,
+          "error": 0.0
+        },
+        {
+          "index": 4,
+          "name": "norm",
+          "value": 21394394273.07767,
+          "error": 362980970.248909
+        }
+      ],
+      "range": [
+        0.0,
+        10.0
+      ],
+      "npx": 1200,
+      "formula_available": false,
+      "parameter_exact_equal": true,
+      "parameter_error_exact_equal": true,
+      "std_function_cross_check": {
+        "object": "cen_0_5/std/f_bgbw_cen_0_5",
+        "parameter_exact_equal": true,
+        "dense_eval_exact_equal": true
+      },
+      "dense_eval_check": {
+        "points": 10001,
+        "pt_min": 0.0,
+        "pt_max": 10.0,
+        "step": 0.001,
+        "exact_mismatch_count": 0,
+        "max_abs_difference": 0.0,
+        "finite_nonnegative": true
+      },
+      "pt_bin_integrals": [
+        {
+          "pt_min": 2,
+          "pt_max": 2.5,
+          "source_integral": 4.227615284056095e-06,
+          "output_integral": 4.227615284056095e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 2.5,
+          "pt_max": 3,
+          "source_integral": 5.145053290803459e-06,
+          "output_integral": 5.145053290803459e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 3,
+          "pt_max": 3.5,
+          "source_integral": 5.6354649464733535e-06,
+          "output_integral": 5.6354649464733535e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 3.5,
+          "pt_max": 4,
+          "source_integral": 5.638690139270615e-06,
+          "output_integral": 5.638690139270615e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 4,
+          "pt_max": 4.5,
+          "source_integral": 5.129085497074186e-06,
+          "output_integral": 5.129085497074186e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 4.5,
+          "pt_max": 5,
+          "source_integral": 4.194817449990728e-06,
+          "output_integral": 4.194817449990728e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 5,
+          "pt_max": 5.5,
+          "source_integral": 3.0647452010907295e-06,
+          "output_integral": 3.0647452010907295e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 5.5,
+          "pt_max": 6,
+          "source_integral": 2.0025204148485805e-06,
+          "output_integral": 2.0025204148485805e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 6,
+          "pt_max": 7,
+          "source_integral": 1.808500279978329e-06,
+          "output_integral": 1.808500279978329e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 7,
+          "pt_max": 8,
+          "source_integral": 4.5114444174761576e-07,
+          "output_integral": 4.5114444174761576e-07,
+          "exact_equal": true,
+          "finite_positive": true
+        }
+      ]
+    },
+    {
+      "centrality": [
+        5,
+        10
+      ],
+      "source_object": "cen_5_10/integral_yield/f_integral_nominal",
+      "output_object": "BlastWave_5_10",
+      "parameters": [
+        {
+          "index": 0,
+          "name": "mass",
+          "value": 2.991,
+          "error": 0.0
+        },
+        {
+          "index": 1,
+          "name": "#beta",
+          "value": 0.8519777441116854,
+          "error": 0.001663564529867545
+        },
+        {
+          "index": 2,
+          "name": "temp",
+          "value": 0.0995866502178,
+          "error": 0.0
+        },
+        {
+          "index": 3,
+          "name": "n",
+          "value": 0.513580861216,
+          "error": 0.0
+        },
+        {
+          "index": 4,
+          "name": "norm",
+          "value": 2829245849.839366,
+          "error": 50271634.22452378
+        }
+      ],
+      "range": [
+        0.0,
+        10.0
+      ],
+      "npx": 1200,
+      "formula_available": false,
+      "parameter_exact_equal": true,
+      "parameter_error_exact_equal": true,
+      "std_function_cross_check": {
+        "object": "cen_5_10/std/f_bgbw_cen_5_10",
+        "parameter_exact_equal": true,
+        "dense_eval_exact_equal": true
+      },
+      "dense_eval_check": {
+        "points": 10001,
+        "pt_min": 0.0,
+        "pt_max": 10.0,
+        "step": 0.001,
+        "exact_mismatch_count": 0,
+        "max_abs_difference": 0.0,
+        "finite_nonnegative": true
+      },
+      "pt_bin_integrals": [
+        {
+          "pt_min": 2,
+          "pt_max": 2.5,
+          "source_integral": 4.205897554633332e-06,
+          "output_integral": 4.205897554633332e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 2.5,
+          "pt_max": 3,
+          "source_integral": 5.066986779413993e-06,
+          "output_integral": 5.066986779413993e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 3,
+          "pt_max": 3.5,
+          "source_integral": 5.470743875479311e-06,
+          "output_integral": 5.470743875479311e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 3.5,
+          "pt_max": 4,
+          "source_integral": 5.341258568143398e-06,
+          "output_integral": 5.341258568143398e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 4,
+          "pt_max": 4.5,
+          "source_integral": 4.685778473880712e-06,
+          "output_integral": 4.685778473880712e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 4.5,
+          "pt_max": 5,
+          "source_integral": 3.6658800382527395e-06,
+          "output_integral": 3.6658800382527395e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 5,
+          "pt_max": 5.5,
+          "source_integral": 2.5544912353301518e-06,
+          "output_integral": 2.5544912353301518e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 5.5,
+          "pt_max": 6,
+          "source_integral": 1.5940437473161731e-06,
+          "output_integral": 1.5940437473161731e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 6,
+          "pt_max": 7,
+          "source_integral": 1.3626580001018646e-06,
+          "output_integral": 1.3626580001018646e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 7,
+          "pt_max": 8,
+          "source_integral": 3.187873070522585e-07,
+          "output_integral": 3.187873070522585e-07,
+          "exact_equal": true,
+          "finite_positive": true
+        }
+      ]
+    },
+    {
+      "centrality": [
+        10,
+        20
+      ],
+      "source_object": "cen_10_20/integral_yield/f_integral_nominal",
+      "output_object": "BlastWave_10_20",
+      "parameters": [
+        {
+          "index": 0,
+          "name": "mass",
+          "value": 2.991,
+          "error": 0.0
+        },
+        {
+          "index": 1,
+          "name": "#beta",
+          "value": 0.8366206652391894,
+          "error": 0.0014063291724784044
+        },
+        {
+          "index": 2,
+          "name": "temp",
+          "value": 0.115858081892,
+          "error": 0.0
+        },
+        {
+          "index": 3,
+          "name": "n",
+          "value": 0.515539194468,
+          "error": 0.0
+        },
+        {
+          "index": 4,
+          "name": "norm",
+          "value": 26718499.84346946,
+          "error": 363064.547205545
+        }
+      ],
+      "range": [
+        0.0,
+        10.0
+      ],
+      "npx": 1200,
+      "formula_available": false,
+      "parameter_exact_equal": true,
+      "parameter_error_exact_equal": true,
+      "std_function_cross_check": {
+        "object": "cen_10_20/std/f_bgbw_cen_10_20",
+        "parameter_exact_equal": true,
+        "dense_eval_exact_equal": true
+      },
+      "dense_eval_check": {
+        "points": 10001,
+        "pt_min": 0.0,
+        "pt_max": 10.0,
+        "step": 0.001,
+        "exact_mismatch_count": 0,
+        "max_abs_difference": 0.0,
+        "finite_nonnegative": true
+      },
+      "pt_bin_integrals": [
+        {
+          "pt_min": 2,
+          "pt_max": 2.5,
+          "source_integral": 3.5812589015248417e-06,
+          "output_integral": 3.5812589015248417e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 2.5,
+          "pt_max": 3,
+          "source_integral": 4.271236089766962e-06,
+          "output_integral": 4.271236089766962e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 3,
+          "pt_max": 3.5,
+          "source_integral": 4.512029661219907e-06,
+          "output_integral": 4.512029661219907e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 3.5,
+          "pt_max": 4,
+          "source_integral": 4.246415832498856e-06,
+          "output_integral": 4.246415832498856e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 4,
+          "pt_max": 4.5,
+          "source_integral": 3.5567819234302522e-06,
+          "output_integral": 3.5567819234302522e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 4.5,
+          "pt_max": 5,
+          "source_integral": 2.655530462031097e-06,
+          "output_integral": 2.655530462031097e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 5,
+          "pt_max": 5.5,
+          "source_integral": 1.7786935356860507e-06,
+          "output_integral": 1.7786935356860507e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 5.5,
+          "pt_max": 6,
+          "source_integral": 1.0793694377558621e-06,
+          "output_integral": 1.0793694377558621e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 6,
+          "pt_max": 7,
+          "source_integral": 9.090068850761303e-07,
+          "output_integral": 9.090068850761303e-07,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 7,
+          "pt_max": 8,
+          "source_integral": 2.1651660378604387e-07,
+          "output_integral": 2.1651660378604387e-07,
+          "exact_equal": true,
+          "finite_positive": true
+        }
+      ]
+    },
+    {
+      "centrality": [
+        20,
+        30
+      ],
+      "source_object": "cen_20_30/integral_yield/f_integral_nominal",
+      "output_object": "BlastWave_20_30",
+      "parameters": [
+        {
+          "index": 0,
+          "name": "mass",
+          "value": 2.991,
+          "error": 0.0
+        },
+        {
+          "index": 1,
+          "name": "#beta",
+          "value": 0.8010645288755346,
+          "error": 0.0020646211067988918
+        },
+        {
+          "index": 2,
+          "name": "temp",
+          "value": 0.146550570185,
+          "error": 0.0
+        },
+        {
+          "index": 3,
+          "name": "n",
+          "value": 0.500030908813,
+          "error": 0.0
+        },
+        {
+          "index": 4,
+          "name": "norm",
+          "value": 60529.62539528625,
+          "error": 1002.4990608927073
+        }
+      ],
+      "range": [
+        0.0,
+        10.0
+      ],
+      "npx": 1200,
+      "formula_available": false,
+      "parameter_exact_equal": true,
+      "parameter_error_exact_equal": true,
+      "std_function_cross_check": {
+        "object": "cen_20_30/std/f_bgbw_cen_20_30",
+        "parameter_exact_equal": true,
+        "dense_eval_exact_equal": true
+      },
+      "dense_eval_check": {
+        "points": 10001,
+        "pt_min": 0.0,
+        "pt_max": 10.0,
+        "step": 0.001,
+        "exact_mismatch_count": 0,
+        "max_abs_difference": 0.0,
+        "finite_nonnegative": true
+      },
+      "pt_bin_integrals": [
+        {
+          "pt_min": 2,
+          "pt_max": 2.5,
+          "source_integral": 2.88673657571037e-06,
+          "output_integral": 2.88673657571037e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 2.5,
+          "pt_max": 3,
+          "source_integral": 3.3317475620789856e-06,
+          "output_integral": 3.3317475620789856e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 3,
+          "pt_max": 3.5,
+          "source_integral": 3.315207664488816e-06,
+          "output_integral": 3.315207664488816e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 3.5,
+          "pt_max": 4,
+          "source_integral": 2.880934975118183e-06,
+          "output_integral": 2.880934975118183e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 4,
+          "pt_max": 4.5,
+          "source_integral": 2.214480867001638e-06,
+          "output_integral": 2.214480867001638e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 4.5,
+          "pt_max": 5,
+          "source_integral": 1.5267042425714508e-06,
+          "output_integral": 1.5267042425714508e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 5,
+          "pt_max": 5.5,
+          "source_integral": 9.574557393802168e-07,
+          "output_integral": 9.574557393802168e-07,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 5.5,
+          "pt_max": 6,
+          "source_integral": 5.535325694059167e-07,
+          "output_integral": 5.535325694059167e-07,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 6,
+          "pt_max": 7,
+          "source_integral": 4.502760387063761e-07,
+          "output_integral": 4.502760387063761e-07,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 7,
+          "pt_max": 8,
+          "source_integral": 1.0727324864906492e-07,
+          "output_integral": 1.0727324864906492e-07,
+          "exact_equal": true,
+          "finite_positive": true
+        }
+      ]
+    },
+    {
+      "centrality": [
+        30,
+        40
+      ],
+      "source_object": "cen_30_40/integral_yield/f_integral_nominal",
+      "output_object": "BlastWave_30_40",
+      "parameters": [
+        {
+          "index": 0,
+          "name": "mass",
+          "value": 2.991,
+          "error": 0.0
+        },
+        {
+          "index": 1,
+          "name": "#beta",
+          "value": 0.8013138058866757,
+          "error": 0.0029258915903394578
+        },
+        {
+          "index": 2,
+          "name": "temp",
+          "value": 0.133316010669,
+          "error": 0.0
+        },
+        {
+          "index": 3,
+          "name": "n",
+          "value": 0.654378883642,
+          "error": 0.0
+        },
+        {
+          "index": 4,
+          "name": "norm",
+          "value": 363722.34315831366,
+          "error": 7780.059067171591
+        }
+      ],
+      "range": [
+        0.0,
+        10.0
+      ],
+      "npx": 1200,
+      "formula_available": false,
+      "parameter_exact_equal": true,
+      "parameter_error_exact_equal": true,
+      "std_function_cross_check": {
+        "object": "cen_30_40/std/f_bgbw_cen_30_40",
+        "parameter_exact_equal": true,
+        "dense_eval_exact_equal": true
+      },
+      "dense_eval_check": {
+        "points": 10001,
+        "pt_min": 0.0,
+        "pt_max": 10.0,
+        "step": 0.001,
+        "exact_mismatch_count": 0,
+        "max_abs_difference": 0.0,
+        "finite_nonnegative": true
+      },
+      "pt_bin_integrals": [
+        {
+          "pt_min": 2,
+          "pt_max": 2.5,
+          "source_integral": 2.0666241811458034e-06,
+          "output_integral": 2.0666241811458034e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 2.5,
+          "pt_max": 3,
+          "source_integral": 2.2040044005209603e-06,
+          "output_integral": 2.2040044005209603e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 3,
+          "pt_max": 3.5,
+          "source_integral": 2.068703354231375e-06,
+          "output_integral": 2.068703354231375e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 3.5,
+          "pt_max": 4,
+          "source_integral": 1.7144539135635368e-06,
+          "output_integral": 1.7144539135635368e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 4,
+          "pt_max": 4.5,
+          "source_integral": 1.2605209364996308e-06,
+          "output_integral": 1.2605209364996308e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 4.5,
+          "pt_max": 5,
+          "source_integral": 8.295607928685136e-07,
+          "output_integral": 8.295607928685136e-07,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 5,
+          "pt_max": 5.5,
+          "source_integral": 4.94420310336184e-07,
+          "output_integral": 4.94420310336184e-07,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 5.5,
+          "pt_max": 6,
+          "source_integral": 2.7020486384037806e-07,
+          "output_integral": 2.7020486384037806e-07,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 6,
+          "pt_max": 8,
+          "source_integral": 2.440824408424911e-07,
+          "output_integral": 2.440824408424911e-07,
+          "exact_equal": true,
+          "finite_positive": true
+        }
+      ]
+    },
+    {
+      "centrality": [
+        40,
+        50
+      ],
+      "source_object": "cen_40_50/integral_yield/f_integral_nominal",
+      "output_object": "BlastWave_40_50",
+      "parameters": [
+        {
+          "index": 0,
+          "name": "mass",
+          "value": 2.991,
+          "error": 0.0
+        },
+        {
+          "index": 1,
+          "name": "#beta",
+          "value": 0.7600891190002856,
+          "error": 0.004710087499494309
+        },
+        {
+          "index": 2,
+          "name": "temp",
+          "value": 0.163463470054,
+          "error": 0.0
+        },
+        {
+          "index": 3,
+          "name": "n",
+          "value": 0.710376832984,
+          "error": 0.0
+        },
+        {
+          "index": 4,
+          "name": "norm",
+          "value": 2615.3325398760007,
+          "error": 79.8208304384591
+        }
+      ],
+      "range": [
+        0.0,
+        10.0
+      ],
+      "npx": 1200,
+      "formula_available": false,
+      "parameter_exact_equal": true,
+      "parameter_error_exact_equal": true,
+      "std_function_cross_check": {
+        "object": "cen_40_50/std/f_bgbw_cen_40_50",
+        "parameter_exact_equal": true,
+        "dense_eval_exact_equal": true
+      },
+      "dense_eval_check": {
+        "points": 10001,
+        "pt_min": 0.0,
+        "pt_max": 10.0,
+        "step": 0.001,
+        "exact_mismatch_count": 0,
+        "max_abs_difference": 0.0,
+        "finite_nonnegative": true
+      },
+      "pt_bin_integrals": [
+        {
+          "pt_min": 2,
+          "pt_max": 2.5,
+          "source_integral": 1.3636133986862043e-06,
+          "output_integral": 1.3636133986862043e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 2.5,
+          "pt_max": 3,
+          "source_integral": 1.3416186678384365e-06,
+          "output_integral": 1.3416186678384365e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 3,
+          "pt_max": 3.5,
+          "source_integral": 1.1491457435040756e-06,
+          "output_integral": 1.1491457435040756e-06,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 3.5,
+          "pt_max": 4,
+          "source_integral": 8.681997730029368e-07,
+          "output_integral": 8.681997730029368e-07,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 4,
+          "pt_max": 4.5,
+          "source_integral": 5.868736503770354e-07,
+          "output_integral": 5.868736503770354e-07,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 4.5,
+          "pt_max": 5,
+          "source_integral": 3.6020458122406436e-07,
+          "output_integral": 3.6020458122406436e-07,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 5,
+          "pt_max": 6,
+          "source_integral": 3.108551933017581e-07,
+          "output_integral": 3.108551933017581e-07,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 6,
+          "pt_max": 8,
+          "source_integral": 9.484471943873015e-08,
+          "output_integral": 9.484471943873015e-08,
+          "exact_equal": true,
+          "finite_positive": true
+        }
+      ]
+    },
+    {
+      "centrality": [
+        50,
+        60
+      ],
+      "source_object": "cen_50_60/integral_yield/f_integral_nominal",
+      "output_object": "BlastWave_50_60",
+      "parameters": [
+        {
+          "index": 0,
+          "name": "mass",
+          "value": 2.991,
+          "error": 0.0
+        },
+        {
+          "index": 1,
+          "name": "#beta",
+          "value": 0.6447103668846359,
+          "error": 0.01042648753818659
+        },
+        {
+          "index": 2,
+          "name": "temp",
+          "value": 0.240108730991,
+          "error": 0.0
+        },
+        {
+          "index": 3,
+          "name": "n",
+          "value": 0.381428795477,
+          "error": 0.0
+        },
+        {
+          "index": 4,
+          "name": "norm",
+          "value": 1.9878472466542716,
+          "error": 0.10755869827445375
+        }
+      ],
+      "range": [
+        0.0,
+        10.0
+      ],
+      "npx": 1200,
+      "formula_available": false,
+      "parameter_exact_equal": true,
+      "parameter_error_exact_equal": true,
+      "std_function_cross_check": {
+        "object": "cen_50_60/std/f_bgbw_cen_50_60",
+        "parameter_exact_equal": true,
+        "dense_eval_exact_equal": true
+      },
+      "dense_eval_check": {
+        "points": 10001,
+        "pt_min": 0.0,
+        "pt_max": 10.0,
+        "step": 0.001,
+        "exact_mismatch_count": 0,
+        "max_abs_difference": 0.0,
+        "finite_nonnegative": true
+      },
+      "pt_bin_integrals": [
+        {
+          "pt_min": 2,
+          "pt_max": 2.5,
+          "source_integral": 7.034613925708128e-07,
+          "output_integral": 7.034613925708128e-07,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 2.5,
+          "pt_max": 3,
+          "source_integral": 6.523553618226513e-07,
+          "output_integral": 6.523553618226513e-07,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 3,
+          "pt_max": 3.5,
+          "source_integral": 5.174693897081988e-07,
+          "output_integral": 5.174693897081988e-07,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 3.5,
+          "pt_max": 4,
+          "source_integral": 3.6251537119068785e-07,
+          "output_integral": 3.6251537119068785e-07,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 4,
+          "pt_max": 5,
+          "source_integral": 3.650375438561999e-07,
+          "output_integral": 3.650375438561999e-07,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 5,
+          "pt_max": 8,
+          "source_integral": 1.486056348004076e-07,
+          "output_integral": 1.486056348004076e-07,
+          "exact_equal": true,
+          "finite_positive": true
+        }
+      ]
+    },
+    {
+      "centrality": [
+        60,
+        70
+      ],
+      "source_object": "cen_60_70/integral_yield/f_integral_nominal",
+      "output_object": "BlastWave_60_70",
+      "parameters": [
+        {
+          "index": 0,
+          "name": "mass",
+          "value": 2.991,
+          "error": 0.0
+        },
+        {
+          "index": 1,
+          "name": "#beta",
+          "value": 0.54953331790519,
+          "error": 0.02361332413036782
+        },
+        {
+          "index": 2,
+          "name": "temp",
+          "value": 0.262301684763,
+          "error": 0.0
+        },
+        {
+          "index": 3,
+          "name": "n",
+          "value": 0.787360659377,
+          "error": 0.0
+        },
+        {
+          "index": 4,
+          "name": "norm",
+          "value": 0.4204941395218989,
+          "error": 0.04184882238970444
+        }
+      ],
+      "range": [
+        0.0,
+        10.0
+      ],
+      "npx": 1200,
+      "formula_available": false,
+      "parameter_exact_equal": true,
+      "parameter_error_exact_equal": true,
+      "std_function_cross_check": {
+        "object": "cen_60_70/std/f_bgbw_cen_60_70",
+        "parameter_exact_equal": true,
+        "dense_eval_exact_equal": true
+      },
+      "dense_eval_check": {
+        "points": 10001,
+        "pt_min": 0.0,
+        "pt_max": 10.0,
+        "step": 0.001,
+        "exact_mismatch_count": 0,
+        "max_abs_difference": 0.0,
+        "finite_nonnegative": true
+      },
+      "pt_bin_integrals": [
+        {
+          "pt_min": 2,
+          "pt_max": 2.5,
+          "source_integral": 4.3047290740039165e-07,
+          "output_integral": 4.3047290740039165e-07,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 2.5,
+          "pt_max": 3,
+          "source_integral": 3.1599812404796424e-07,
+          "output_integral": 3.1599812404796424e-07,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 3,
+          "pt_max": 3.5,
+          "source_integral": 2.045970374739019e-07,
+          "output_integral": 2.045970374739019e-07,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 3.5,
+          "pt_max": 4,
+          "source_integral": 1.1989274705028804e-07,
+          "output_integral": 1.1989274705028804e-07,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 4,
+          "pt_max": 6,
+          "source_integral": 1.2116241537676293e-07,
+          "output_integral": 1.2116241537676293e-07,
+          "exact_equal": true,
+          "finite_positive": true
+        }
+      ]
+    },
+    {
+      "centrality": [
+        70,
+        90
+      ],
+      "source_object": "cen_70_90/integral_yield/f_integral_nominal",
+      "output_object": "BlastWave_70_90",
+      "parameters": [
+        {
+          "index": 0,
+          "name": "mass",
+          "value": 2.991,
+          "error": 0.0
+        },
+        {
+          "index": 1,
+          "name": "#beta",
+          "value": 0.6129882087114934,
+          "error": 0.043038159131983444
+        },
+        {
+          "index": 2,
+          "name": "temp",
+          "value": 0.2810042475,
+          "error": 0.0
+        },
+        {
+          "index": 3,
+          "name": "n",
+          "value": 1.16957733715,
+          "error": 0.0
+        },
+        {
+          "index": 4,
+          "name": "norm",
+          "value": 0.019857830675273736,
+          "error": 0.0034831419327506236
+        }
+      ],
+      "range": [
+        0.0,
+        10.0
+      ],
+      "npx": 1200,
+      "formula_available": false,
+      "parameter_exact_equal": true,
+      "parameter_error_exact_equal": true,
+      "std_function_cross_check": {
+        "object": "cen_70_90/std/f_bgbw_cen_70_90",
+        "parameter_exact_equal": true,
+        "dense_eval_exact_equal": true
+      },
+      "dense_eval_check": {
+        "points": 10001,
+        "pt_min": 0.0,
+        "pt_max": 10.0,
+        "step": 0.001,
+        "exact_mismatch_count": 0,
+        "max_abs_difference": 0.0,
+        "finite_nonnegative": true
+      },
+      "pt_bin_integrals": [
+        {
+          "pt_min": 2,
+          "pt_max": 3,
+          "source_integral": 8.161607145392333e-08,
+          "output_integral": 8.161607145392333e-08,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 3,
+          "pt_max": 4,
+          "source_integral": 4.0501471691145614e-08,
+          "output_integral": 4.0501471691145614e-08,
+          "exact_equal": true,
+          "finite_positive": true
+        },
+        {
+          "pt_min": 4,
+          "pt_max": 6,
+          "source_integral": 1.954114109984647e-08,
+          "output_integral": 1.954114109984647e-08,
+          "exact_equal": true,
+          "finite_positive": true
+        }
+      ]
+    }
+  ]
+}
