@@ -5,6 +5,8 @@ import json
 import numpy as np
 import pandas as pd
 
+from ..convention import CONVENTION, SCHEMA, fit_inputs
+
 
 def validate(layout):
     manifest = layout.manifest()
@@ -45,6 +47,14 @@ def validate(layout):
     ] != len(fit):
         raise ValueError("Summary disagrees with grid")
     with np.load(layout.scan / "scan.npz") as z:
+        if manifest["schema"] == SCHEMA:
+            y, err = fit_inputs(fit.Nraw, fit.Nraw_stat, fit.wp_eff)
+            if (stats.get("convention") != CONVENTION or str(z.get("convention")) != CONVENTION
+                    or not np.allclose(z["fit_yield"], y) or not np.allclose(z["fit_yield_stat"], err)
+                    or not np.allclose(z["wp_eff"], fit.wp_eff)):
+                raise ValueError("Inconsistent reco-only scan convention")
+        elif manifest["schema"] != "rad_pt_ct/1":
+            raise ValueError("Unknown production schema")
         if (
             not np.array_equal(z["cell_id"], fit.cell_id)
             or not np.allclose(z["raw"], fit.Nraw)

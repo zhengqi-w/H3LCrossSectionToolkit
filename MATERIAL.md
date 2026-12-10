@@ -18,8 +18,8 @@ PY=python
 H=/home/zhengqiw/alice/task/phy/HyperAna
 TREES=$H/Inputs/AbsorptionTreesHyperDir/Reweighted/LHC25_0_90
 BASE=$H/Work/CrossSection25BothSupported
-OUT=$H/Work/CrossSection25DirectTemplates/templates
-COARSE=$H/Work/CrossSection25DirectTemplates
+OUT=$H/Work/CrossSection25DirectRecoOnly/templates
+COARSE=$H/Work/CrossSection25DirectRecoOnly
 ```
 
 ```bash
@@ -29,11 +29,11 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 "$PY" -m unittest discover -s CodeSpace/tests -p 'test_direct*.py' -v
 ```
 
-The second command replays all accepted post-WP MC and checks transport
+The second command replays common-preselection MC before any BDT cut and checks transport
 support, **without a Data/profile fit**. It writes `audit.json`, per-factor
 `inputs.csv` (weighted ROOT SHA-256, entries, survivors, overflows, absorption
 audit), `truth_mapping.csv`, `H_table.csv`, `reco_support.csv` and
-`calibration.npz` (both train transfers, raw independent injection transfer,
+`calibration.npz` (both train transfers, independent injection transfer,
 support statistics, H, jackknife SE and integer reco/truth occupancy).
 For cross-machine validation add `--reference /copied/local/material.npz`
 and/or `--reference-audit /copied/local/audit` to the audit invocation.

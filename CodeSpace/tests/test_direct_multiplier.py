@@ -147,10 +147,12 @@ class DirectMultiplier(unittest.TestCase):
             root = Path(tmp)
             layout = Layout(root/"old")
             layout.work.mkdir(parents=True)
+            layout.pre.mkdir()
+            (layout.pre/"run.json").write_text("{}")
             rows = toy_rows()
             grid = pd.DataFrame(dict(cell_id=[0,2,3,4],pt_lo=2.,pt_hi=3.,radius_lo=[1,1,5,5],
                                      radius_hi=[2,2,8,8],ct_lo=[1,4,4,1],ct_hi=[4,10,10,4],
-                                     post_mc=100,status="accepted",Nraw=[90.,98.,85.,92.],Nraw_stat=6.))
+                                     pre_mc=100,wp_eff=.8,status="accepted",Nraw=[90.,98.,85.,92.],Nraw_stat=6.))
             grid.to_csv(layout.work/"grid_status.csv",index=False)
             cfg = {"scan":{"lifetime_ps":[220.,280.,10.],"reference_tau_ps":263.2}}
             archive = root/"toy.npz"
@@ -165,7 +167,10 @@ class DirectMultiplier(unittest.TestCase):
                 self.assertEqual(json.loads(str(z["axes_json"]))["mu"],["tau","f","cell"])
                 np.testing.assert_array_equal(z["cell_id"],grid.cell_id)
                 np.testing.assert_allclose(z["asimov_1x"],ref["expected"])
-                surface = ds.surface(z["mu"],z["var"],z["asimov_1x"],z["raw_err"],z["group"])[0]
+                np.testing.assert_allclose(z["raw"],grid.Nraw)
+                np.testing.assert_allclose(z["fit_yield"],grid.Nraw/grid.wp_eff)
+                np.testing.assert_allclose(z["fit_yield_stat"],grid.Nraw_stat/grid.wp_eff)
+                surface = ds.surface(z["mu"],z["var"],z["asimov_1x"],z["fit_yield_stat"],z["group"])[0]
                 np.testing.assert_allclose(surface,ref["expected_chi2"])
 
 

@@ -1,4 +1,4 @@
-"""Read-only material calibration and support audit against the frozen post-WP cells."""
+"""Read-only material calibration and support audit against the pre-BDT reconstructed cells."""
 
 import argparse
 import hashlib
@@ -12,7 +12,7 @@ import pandas as pd
 import uproot
 
 from .direct_axes import MATERIAL
-from .direct_response import GRID_SHA, RUN_SHA, frozen_grid, replay
+from .direct_response import frozen_grid, replay
 from .direct_scan import MIN_NEFF, ONE, archive, jackknife, ratio, read_templates
 from .direct_slope import fit_log_slope
 from .direct_templates import BLOCKS, FACTORS, require
@@ -39,6 +39,7 @@ def audit(templates, base, output, reference=None, reference_audit=None):
     require(output.resolve()!=base.resolve() and base.resolve() not in output.resolve().parents,
             "Audit directory must be outside the frozen run")
     lay,cfg,_,active = frozen_grid(base)
+    grid_hash, run_hash = sha(lay.work/"grid_status.csv"), sha(lay.pre/"run.json")
     output.mkdir(parents=True,exist_ok=False)
     qp = layout["qp"]
     g = np.arange(len(qp))
@@ -70,18 +71,18 @@ def audit(templates, base, output, reference=None, reference_audit=None):
     occ, outside = np.array(occ),np.array(outside)
     bad = {k:occ @ (~np.isfinite(v)).T + outside[:,None] for k,v in (
         ("direct",tr),("log_slope",smooth),("holdout",inj))}
-    require(np.array_equal(occ.sum(axis=1)+outside,active.post_mc.to_numpy()),"Lost post-WP rows")
+    require(np.array_equal(occ.sum(axis=1)+outside,active.pre_mc.to_numpy()),"Lost pre-BDT reco rows")
     support = pd.DataFrame(dict(cell_id=np.repeat(active.cell_id,len(FACTORS)),factor=np.tile(FACTORS,len(occ)),
-                                post_mc=np.repeat(active.post_mc,len(FACTORS)),
+                                reco_mc=np.repeat(active.pre_mc,len(FACTORS)),
                                 **{k+"_missing_rows":v.ravel() for k,v in bad.items()}))
     support.to_csv(output/"reco_support.csv",index=False)
     d = dict(factors=FACTORS, group=g, cell_id=active.cell_id.to_numpy(), endpoint_neff=neff(moments),
              production_neff=neff(p.sum(axis=3)), raw_train=tr, log_slope_train=smooth, raw_injection=inj,
-             H=-Hneg,H_jk_se=Hse, post_wp_occupancy=occ, outside=outside)
+             H=-Hneg,H_jk_se=Hse, reco_occupancy=occ, outside=outside)
     archive(output/"calibration.npz",d,dict(factors=["f"],group=["group"],cell_id=["cell"],
             endpoint_neff=["f","fold","group"],production_neff=["f","fold","q_pt"],raw_train=["f","group"],
             log_slope_train=["f","group"],raw_injection=["f","group"],H=["group"],H_jk_se=["group"],
-            post_wp_occupancy=["cell","group"],outside=["cell"]))
+            reco_occupancy=["cell","group"],outside=["cell"]))
     with np.load(templates,allow_pickle=False) as z:
         inputs = pd.DataFrame(json.loads(str(z["files"])))
         inputs.insert(0,"factor",FACTORS)
@@ -92,7 +93,7 @@ def audit(templates, base, output, reference=None, reference_audit=None):
         inputs.to_csv(output/"inputs.csv",index=False)
     report = dict(schema=MATERIAL.schema, templates=str(templates.resolve()), templates_sha256=sha(templates),
                   python=platform.python_version(),platform=platform.platform(),numpy=np.__version__,uproot=uproot.__version__,
-                  executable=sys.executable, grid_sha256=GRID_SHA, run_sha256=RUN_SHA, inner_zero=False,
+                  executable=sys.executable, grid_sha256=grid_hash, run_sha256=run_hash, inner_zero=False,
                   code_sha256={k:sha(Path(__file__).with_name(k)) for k in
                                ("direct_templates.py","direct_axes.py","material_pool.py","direct_response.py",
                                 "direct_scan.py","direct_slope.py","material_audit.py")},
@@ -102,7 +103,7 @@ def audit(templates, base, output, reference=None, reference_audit=None):
                   groups_by_pooling=groups.pooling.value_counts().to_dict(),
                   below_planning_target=int((~groups.group_meets_planning_target).sum()),
                   finite_H=int(np.isfinite(Hneg).sum()),occupied_truth_groups=int((occ.sum(axis=0)>0).sum()),
-                  checked_cells=len(active),post_wp_rows=int(active.post_mc.sum()),outside_rows=int(outside.sum()),
+                  checked_cells=len(active),reco_rows=int(active.pre_mc.sum()),outside_rows=int(outside.sum()),
                   unsupported_cell_factor_pairs={k:int((v>0).sum()) for k,v in bad.items()},
                   unsupported_factors={k:FACTORS[(v>0).any(axis=0)].tolist() for k,v in bad.items()},
                   mapping_sha256=hashlib.sha256(layout["mapping"].astype("<i8").tobytes()).hexdigest(),

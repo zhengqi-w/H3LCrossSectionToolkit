@@ -10,9 +10,10 @@ import numpy as np
 import pandas as pd
 from scipy.sparse import csr_matrix
 
+from .convention import CONVENTION, fit_inputs
 from .direct_axes import GRIDS, MATERIAL
 from .direct_method_checks import numbers, reco_shape, recovery
-from .direct_response import GRID_SHA, RUN_SHA, frozen_grid, replay
+from .direct_response import frozen_grid, replay
 from .direct_slope import fit_log_slope
 from .direct_templates import BLOCKS, CT_SPLIT, FACTORS, NBIN, NQP, PT, R, SCHEMA, require
 from .geometry import sha
@@ -167,14 +168,14 @@ def archive(path, data, axes):
 
 
 def save_folded(out, active, tau0, arrays, estimator):
-    folded = {k: arrays[k] for k in ("factors", "tau_ps", "group", "raw", "raw_err")}
+    folded = {k: arrays[k] for k in ("factors", "tau_ps", "group", "raw", "raw_err", "fit_yield", "fit_yield_stat", "wp_eff")}
     for k in ("cell_id", "pt_lo", "pt_hi", "radius_lo", "radius_hi", "ct_lo", "ct_hi"):
         folded[k] = active[k].to_numpy()
     folded.update(mu=arrays.pop("mu"), var=arrays.pop("mc_sumw2"), asimov_1x=arrays["expected"],
-                  tau_ref_ps=tau0, supported=arrays["missing_rows"] == 0, estimator=estimator)
+                  tau_ref_ps=tau0, supported=arrays["missing_rows"] == 0, estimator=estimator, convention=CONVENTION)
     axes = {k: ["cell"] for k in folded}
     axes.update(mu=["tau", "f", "cell"], var=["tau", "f", "cell"], tau_ps=["tau"],
-                factors=["f"], tau_ref_ps=[], supported=["f", "cell"], estimator=[])
+                factors=["f"], tau_ref_ps=[], supported=["f", "cell"], estimator=[], convention=[])
     archive(out/"folded.npz", folded, axes)
 
 
@@ -232,7 +233,7 @@ def evaluate(p, e, resp, tau, t0, y, err, groups, estimator="direct", qp=QP_OF_B
             comparison["heldout"][f"{f:g}"] = paired_recovery(scale*held[j], it, f, grid)
     if smooth:
         # Lifetime-only stress: unsmoothed, independent 1x transport endpoints;
-        # tilt individual post-WP ct values, never the reconstructed ct centers.
+        # tilt individual generated ct values, never the reconstructed ct centers.
         for shift in (-20., 20.):
             candidates = np.flatnonzero((tau-t0)*shift > 0)
             if len(candidates):
@@ -287,7 +288,7 @@ def evaluate(p, e, resp, tau, t0, y, err, groups, estimator="direct", qp=QP_OF_B
             f"{f:g}": float(v) if np.isfinite(v) else None for f, v in zip(FACTORS, errors)}
     result = dict(data=obs, expected_1x=ex, heldout_injections=injected)
     arrays = dict(factors=FACTORS, tau_ps=tau, chi2=z, expected_chi2=ze, injection_f=INJECT,
-                  injection_chi2=zi, mu=mu, mc_sumw2=var, raw=y, raw_err=err, group=groups,
+                  injection_chi2=zi, mu=mu, mc_sumw2=var, fit_yield=y, fit_yield_stat=err, group=groups,
                   expected=expected, injected_y=scale*held, injected_y_jk_se=scale*jackknife(d_held),
                   ratio_train=train, ratio_train_jk_se=jackknife(d_train), ratio_injection=test,
                   ratio_injection_jk_se=jackknife(d_test), missing_rows=missing,
@@ -325,6 +326,7 @@ def scan(templates, base, output, estimator="direct", inner_zero=False):
     base, output = base.resolve(), output.resolve()
     require(output != base and base not in output.parents, "Output must be outside the frozen run")
     lay, cfg, grid, active = frozen_grid(base)
+    grid_hash, run_hash = sha(lay.work/"grid_status.csv"), sha(lay.pre/"run.json")
     p, e, layout = read_templates(templates, with_layout=True)
     truth = layout["grid"]
     require(not inner_zero or (estimator=="log-slope" and truth is MATERIAL and layout["pin_allowed"]),
@@ -343,21 +345,24 @@ def scan(templates, base, output, estimator="direct", inner_zero=False):
         mapped[b>=0] = layout["mapping"][b[b>=0]]
         rows.append((mapped,ct))
         if i % 20 == 0:
-            print(f"Post-WP replay: {i}/{len(active)} accepted cells", flush=True)
+            print(f"Pre-BDT reco cells: {i}/{len(active)} accepted cells", flush=True)
     s = cfg["scan"]
     tau0 = s["reference_tau_ps"]
     tau = axis(s["lifetime_ps"], tau0)
     groups = np.unique(active[["pt_lo", "pt_hi"]].to_numpy(), axis=0, return_inverse=True)[1].ravel()
     resp = Response(rows, tau, tau0, len(layout["qp"]))
-    result, arrays = evaluate(p, e, resp, tau, tau0, active.Nraw.to_numpy(), active.Nraw_stat.to_numpy(),
+    raw, stat, eff = (active[k].to_numpy() for k in ("Nraw", "Nraw_stat", "wp_eff"))
+    y, err = fit_inputs(raw, stat, eff)
+    result, arrays = evaluate(p, e, resp, tau, tau0, y, err,
                               groups, estimator, layout["qp"], layout["inner"] if inner_zero else None)
+    arrays.update(raw=raw, raw_err=stat, wp_eff=eff, convention=CONVENTION)
     ids = active.cell_id.to_numpy()
     save_folded(output, active, tau0, arrays, estimator)
     arrays["cell_id"] = ids
     axes = {
         "factors": ["f"], "tau_ps": ["tau"], "chi2": ["tau","f"], "expected_chi2": ["tau","f"],
         "injection_f": ["inj"], "injection_chi2": ["inj","tau","f"],
-        **{k: ["cell"] for k in ("cell_id", "raw", "raw_err", "group", "expected", "outside",
+        **{k: ["cell"] for k in ("cell_id", "raw", "raw_err", "fit_yield", "fit_yield_stat", "wp_eff", "group", "expected", "outside",
                                  "best_prediction", "best_prediction_mc_stat")},
         **{k: ["f","cell"] for k in ("injected_y", "injected_y_jk_se", "missing_rows", "injection_missing_rows")},
         **{k: ["f","truth_bin"] for k in ("ratio_train", "ratio_injection", "ratio_train_jk_se",
@@ -366,16 +371,17 @@ def scan(templates, base, output, estimator="direct", inner_zero=False):
         "expected_profile_minus_1x_jk": ["deleted_block","f"]}
     arrays["estimator"] = estimator
     axes["estimator"] = []
+    axes["convention"] = []
     if "method_comparison" in result:
         comparison = result.pop("method_comparison")
-        comparison.update(templates_sha256=sha(templates), grid_sha256=GRID_SHA, tau_reference_ps=tau0)
+        comparison.update(templates_sha256=sha(templates), grid_sha256=grid_hash, tau_reference_ps=tau0)
         (output/"method_comparison.json").write_text(json.dumps(comparison, indent=2, allow_nan=False)+"\n")
         result["method_comparison_file"] = "method_comparison.json"
         axes.update(log_slope=["truth_bin"], log_slope_jk_se=["truth_bin"],
                     raw_train_ratio=["f","truth_bin"], supported_nonunit_factors=["truth_bin"])
     archive(output/"scan.npz", arrays, axes)
     status = pd.DataFrame(dict(factor=np.repeat(FACTORS, len(ids)), cell_id=np.tile(ids, len(FACTORS)),
-                               post_mc=np.tile(active.post_mc.astype(int), len(FACTORS)),
+                               reco_mc=np.tile(active.pre_mc.astype(int), len(FACTORS)),
                                train_missing=arrays["missing_rows"].ravel(),
                                holdout_missing=arrays["injection_missing_rows"].ravel()))
     status.to_csv(output/"support.csv", index=False)
@@ -392,11 +398,11 @@ def scan(templates, base, output, estimator="direct", inner_zero=False):
             table["inner_constraint_applied"] = inner_zero & layout["inner"] & np.isfinite(table["H"])
             table.to_csv(output/"material_H.csv",index=False,na_rep="")
     result.update(truth_grid=truth.name, inner_zero=inner_zero, estimator=estimator,
-                  factors=FACTORS.tolist(), templates_sha256=sha(templates), grid_sha256=GRID_SHA,
-                  run_sha256=RUN_SHA, base=str(base), source_counts=grid.status.value_counts().to_dict(),
+                  factors=FACTORS.tolist(), templates_sha256=sha(templates), grid_sha256=grid_hash,
+                  run_sha256=run_hash, base=str(base), source_counts=grid.status.value_counts().to_dict(),
                   norm_groups=active[["pt_lo", "pt_hi"]].drop_duplicates().sort_values("pt_lo").values.tolist(),
                   tau_reference_ps=tau0, min_effective_endpoints=MIN_NEFF,
-                  statistic="raw-stat + scaled post-WP sumw2; transport jackknife reported separately",
+                  convention=CONVENTION, statistic="mass-fit stat / fixed wp_eff + scaled reco MC sumw2; transport jackknife separate",
                   holdout="even chunks train; 1 mod 4 injection / 3 mod 4 independent 1x reference")
     (output/"summary.json").write_text(json.dumps(result, indent=2, allow_nan=False)+"\n")
     print("Data:", result["data"]["status"], "| expected profile relative to 1x:",

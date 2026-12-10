@@ -5,6 +5,7 @@ import json
 import numpy as np
 import uproot
 
+from .convention import CONVENTION, fit_inputs
 from .geometry import sha
 
 C = 0.0299792458  # cm/ps
@@ -135,7 +136,8 @@ def write_scan(cfg, out, cells, rows, mix, info):
     t0 = s["reference_tau_ps"]
     f, tau = axis(s["fraction"], 1), axis(s["lifetime_ps"], t0)
     mu, var = fold(rows, f, tau, t0)
-    y, e, gr = (cells[k].to_numpy() for k in ("raw", "raw_err", "group"))
+    raw, stat, eff, gr = (cells[k].to_numpy() for k in ("raw", "raw_err", "wp_eff", "group"))
+    y, e = fit_inputs(raw, stat, eff)
     z, p = profile(mu, var, y, e, gr)
     ref = (np.flatnonzero(tau == t0)[0], np.flatnonzero(f == 1)[0])
     asimov, _ = profile(mu, var, p[ref], e, gr)
@@ -151,8 +153,8 @@ def write_scan(cfg, out, cells, rows, mix, info):
         delta_chi2=delta,
         asimov=asimov,
         expectation=p[i, j],
-        raw=y,
-        raw_err=e,
+        raw=raw, raw_err=stat, wp_eff=eff,
+        fit_yield=y, fit_yield_stat=e, convention=CONVENTION,
         group=gr,
         cell_id=cells.get("cell_id", cells.index).to_numpy(),
     )
@@ -185,11 +187,10 @@ def write_scan(cfg, out, cells, rows, mix, info):
     plt.close(fig)
     fig, ax = plt.subplots(2, 1, figsize=(8, 6), layout="constrained", sharex=True)
     x = cells.cell_id.to_numpy() if "cell_id" in cells else np.arange(len(y))
-    ax[0].errorbar(x, y, yerr=e, fmt="o", label="DSCB mass-fit signal")
+    ax[0].errorbar(x, y, yerr=e, fmt="o", label="DSCB signal / WP efficiency")
     ax[0].plot(x, p[i, j], "s", mfc="none", label="Folded prediction")
-    ax[0].set_ylabel("Raw signal")
+    ax[0].set_ylabel("Pre-BDT signal")
     ax[1].plot(x, cells.wp_eff, "o", label="Native WP efficiency")
-    ax[1].plot(x, cells.replay_eff, "s", mfc="none", label="Replay on all selected MC")
     for a in ax:
         a.legend(frameon=False)
     ax[1].set(
@@ -199,7 +200,7 @@ def write_scan(cfg, out, cells, rows, mix, info):
     plt.close(fig)
     info.update(
         cells=len(cells),
-        raw_signal_sum=float(y.sum()),
+        raw_signal_sum=float(raw.sum()), fit_yield_sum=float(y.sum()), convention=CONVENTION,
         tau_ps=float(tau[i]),
         fraction=float(f[j]),
         chi2_min=float(z.min()),

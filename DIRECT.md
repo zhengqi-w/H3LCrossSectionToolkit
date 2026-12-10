@@ -5,12 +5,12 @@ trained pooling map, local/Farm audit and paired blind comparison, see [MATERIAL
 
 From the toolkit root, with the same Python/hipe4ml/XGBoost environment as
 the accepted run (plus scipy, uproot). The checkout must include the nominal
-`grid3d.extraction.post_wp_mc` helper. No HYPER_INPUTS, hazard, AO2D access,
+`grid3d.extraction.reco_mc` helper. No HYPER_INPUTS, hazard, AO2D access,
 new training, mass fits, or pipeline stages are required.
 
 ```bash
 H=/home/zhengqiw/alice/task/phy/HyperAna
-NEW=$H/Work/CrossSection25DirectTemplates
+NEW=$H/Work/CrossSection25DirectRecoOnly
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 python -m CodeSpace.CrossSection.direct_templates \
   --trees "$H/Inputs/AbsorptionTreesHyperDir/Reweighted/LHC25_0_90" \
@@ -36,7 +36,7 @@ displacement and ct is the 3-D displacement times M/(pT cosh eta) in cm,
 matching the geometric MC convention; endpoint transport time for an
 absorbed particle is not a weak-decay time. S/P is a two-body endpoint
 yield per primary, not a unit-area survivor shape or a pure branching-free
-survival probability. The ratio used on a post-WP row is (S_f/P_f)/(S_1/P_1).
+survival probability. The ratio used on a pre-BDT reco row is (S_f/P_f)/(S_1/P_1).
 Only P, never an integral over survivors in an R band, normalizes a factor.
 
 Axes are fixed before fitting: pT [1,2,3,4,5,6,8,10) GeV/c and R
@@ -47,15 +47,15 @@ avoids empty Cartesian corners; it is not continuous interpolation. Bins
 are left-closed; the upper ct half has no upper cut. The flattened truth
 index is C order (charge: matter=0, anti=1; pT; R; ct half).
 
-**Fold and fit.** The SHA-pinned 480-row status table, 120 accepted IDs and
-frozen run.json identify the measurement. Reuse post_wp_mc on the same
-single-period BW090 G4list snapshots; verify model SHA, ordered generated ct
-and period against Records. Lost/rejected cells never become zero yields.
+**Fold and fit.** The default historical input is the SHA-pinned 480-row status table with 120 accepted IDs;
+new LHC25 both v2 runs must pass production validation. Output records the actual source hashes. Reuse reco_mc on the same
+single-period BW090 G4list snapshots; verify saved yields, WP, period and the full pre-WP count
+per accepted cell; the historical transport cache is not reused. Lost/rejected cells never become zero yields.
 Each selected row contributes the truth ratio times
 exp[(1/tau0 - 1/tau) ct/c]. There is **no second BW weight**, no hazard,
-and no division by WP efficiency. A common MC exposure and the tau0/tau
+and no MC BDT cut. Divide the Data mass-fit yield and its error by the cell's fixed WP efficiency. A common MC exposure and the tau0/tau
 prefactor are absorbed by the free amplitude. The fit uses the nominal
-Gaussian profiled statistic with variance raw_err^2 + A_pt^2 sumw2_MC.
+Gaussian profiled statistic with variance (raw_err/wp_eff)^2 + A_pt^2 sumw2_MC.
 A_pt is shared over charge, R and ct in each **reco** pT bin. Tau is profiled
 on the frozen lifetime grid including tau0; f is strictly discrete.
 
@@ -63,14 +63,14 @@ on the frozen lifetime grid including tau0; f is strictly discrete.
 provide independent injected endpoints, 3 mod 4 their independent 1x
 reference. No holdout chunk enters training. Generator rows and chunk
 identities are checked across factors; transport retries are recorded.
-Holdout injects 0.25,0.5,0.75,1,1.25,1.5,4,8 at tau0 using the same post-WP response and
+Holdout injects 0.25,0.5,0.75,1,1.25,1.5,4,8 at tau0 using the same pre-BDT reco response and
 nominal per-pT amplitudes (also for the expected 1x). Even the 1x holdout
 does not divide a sample by itself. This tests transport transfer, **not**
 independent detector or mass-fit closure. Eight grouped chunk deletions
 preserve pairing across f. Per-bin ratio errors, injected-yield errors and
 the jackknife SE of observed/expected profile contrasts quantify finite
 transport statistics separately; these are not covariance-profiled limits.
-MC sumw2 treats post-WP rows as independent. Mass-fit cross-cell covariance,
+MC sumw2 treats pre-BDT reco rows as independent. Mass-fit cross-cell covariance,
 uncertainty of the reference detector response model, truth sub-bin shape,
 and detector/transport systematics are not covered.
 
@@ -79,12 +79,12 @@ and detector/transport systematics are not covered.
 - `templates.npz`: production and surviving sumw/sumw2 by factor, fold and
   block, axes, original chunk seeds, cohort/source digests and out-of-R counts.
 - `scan/folded.npz`: unnormalized `mu[tau,f,cell]`, `var[tau,f,cell]`
-  (post-WP sumw2 only), `supported[f,cell]`, `tau_ps`, `tau_ref_ps`,
+  (pre-BDT reco sumw2 only), `supported[f,cell]`, `tau_ps`, `tau_ref_ps`,
   `factors`, `cell_id`, `pt_lo/hi`, `radius_lo/hi`, `ct_lo/hi`, `group`,
-  `raw`, `raw_err`, and **one** `asimov_1x[cell]`. Use this same vector,
+  `raw`, `raw_err`, `wp_eff`, corrected `fit_yield`, `fit_yield_stat`, and **one** `asimov_1x[cell]`. Use this same vector,
   errors and cell order for pT-only versus (pT,R) norm comparisons.
 - `source_grid.csv` retains the full original status table. `support.csv`
-  counts unmatched post-WP rows per accepted cell/factor. A constituent
+  counts unmatched pre-BDT reco rows per accepted cell/factor. A constituent
   truth bin needs >=20 effective endpoints and starts on both sides
   (effective N = sumw^2/sumw2). No clipping, unit weights or dropping rows:
   an unsupported contribution invalidates that cell and that profile point.

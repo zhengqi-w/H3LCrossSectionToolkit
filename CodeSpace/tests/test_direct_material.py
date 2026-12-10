@@ -42,7 +42,9 @@ class DirectMaterial(unittest.TestCase):
             fixture(root,copies=12)
             lay = Layout(root/"accepted")
             lay.work.mkdir(parents=True)
-            df = pd.DataFrame(dict(cell_id=[1,2,3],Nraw=[98.,100.,95.],Nraw_stat=6.,group=0,post_mc=100,
+            lay.pre.mkdir()
+            (lay.pre/"run.json").write_text("{}")
+            df = pd.DataFrame(dict(cell_id=[1,2,3],Nraw=[98.,100.,95.],Nraw_stat=6.,group=0,pre_mc=100,wp_eff=.8,
                                    pt_lo=2.,pt_hi=3.,radius_lo=[.8,3,3],radius_hi=[1.1,4,4],
                                    ct_lo=[1,2,4],ct_hi=[2,4,8],status="accepted"))
             df.to_csv(lay.work/"grid_status.csv",index=False)
@@ -61,7 +63,7 @@ class DirectMaterial(unittest.TestCase):
             cache = root/"material.npz"
             with patch.object(qa,"frozen_grid",return_value=(lay,cfg,df,df)), patch.object(qa,"replay",replay):
                 receipt = qa.audit(cache,lay.base,root/"audit",cache)
-                self.assertEqual(receipt["post_wp_rows"],300)
+                self.assertEqual(receipt["reco_rows"],300)
                 self.assertEqual(receipt["total_entries"],32*32*4*12)
                 self.assertTrue(all(receipt["reference_checks"].values()))
                 self.assertEqual(pd.read_csv(root/"audit/reco_support.csv").shape[0],3*32)
@@ -118,7 +120,7 @@ class DirectMaterial(unittest.TestCase):
             mu = 100*np.exp((f[None,:,None]-1)*np.array([0.,0.,slope,slope]) +
                             (tau[:,None,None]-263.2)*np.array([0.,.006,.006,0.]))
             a = dict(factors=f,tau_ps=tau,tau_ref_ps=263.2,mu=mu,var=mu,
-                     asimov_1x=mu[1,ds.ONE],raw_err=np.full(4,4.),cell_id=np.arange(4),
+                     asimov_1x=mu[1,ds.ONE],fit_yield_stat=np.full(4,4.),cell_id=np.arange(4),
                      group=np.zeros(4,int),injected_y=mu[1],expected_profile_minus_1x_jk=np.zeros((8,32)))
             return dict(a,**{k:np.ones(4) for k in ("pt_lo","pt_hi","radius_lo","radius_hi","ct_lo","ct_hi")})
         a,b = model(-.2),model(-.1)

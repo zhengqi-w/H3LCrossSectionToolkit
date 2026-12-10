@@ -12,7 +12,7 @@ from matplotlib.colors import LogNorm
 import numpy as np
 import pandas as pd
 
-from .grid3d.extraction import post_wp_mc
+from .grid3d.extraction import reco_mc
 from .grid3d.layout import Layout, save
 
 
@@ -34,17 +34,9 @@ def audit(base, out):
     for i in accepted.cell_id:
         c = cells[i]
         status = json.loads(layout.record(c).read_text())
-        m, pre, modelhash = post_wp_mc(layout, c, cfg, status, replay_data=False)
-        with np.load(layout.transport(c)) as ref:
-            if (
-                len(m) != status["post_mc"]
-                or pre != status["pre_mc"]
-                or modelhash != status["model_sha256"]
-                or not np.array_equal(m.fGenCt, ref["ct"])
-            ):
-                raise ValueError(
-                    f"Post-WP response differs from the frozen nominal rows: {i}"
-                )
+        m = reco_mc(layout, c, cfg)
+        if len(m) != status["pre_mc"]:
+            raise ValueError(f"Changed pre-WP count: {i}")
         fields = {}
         for var, g, r, _ in COORDS:
             x, y = m[g].to_numpy(float), m[r].to_numpy(float)
@@ -71,15 +63,15 @@ def audit(base, out):
     if not np.array_equal(same, d[["same_" + x[0] for x in COORDS]].all(axis=1)):
         raise ValueError("Inconsistent migration count")
     o = Path(out)
-    o.mkdir(parents=True, exist_ok=True)
+    o.mkdir(parents=True, exist_ok=False)
     summary = dict(
-        scope="Conditional on accepted reconstructed cells and their frozen WP. Not an acceptance/efficiency matrix.",
+        scope="Conditional on accepted reconstructed cells before the BDT cut. Not an acceptance/efficiency matrix.",
         selected=len(d),
         cells=len(accepted),
         same_3d=int(same.sum()),
         outside_truth_grid=int(np.sum(truth_id < 0)),
         same_1d={v: int(d["same_" + v].sum()) for v, _, _, _ in COORDS},
-        response_verified_against_nominal_records=True,
+        preselection_counts_verified=True,
     )
     save(o / "migration.json", summary)
     fig, axs = plt.subplots(1, 3, figsize=(12.5, 4.25), layout="constrained")
@@ -105,7 +97,7 @@ def audit(base, out):
         )
         fig.colorbar(im, ax=ax, shrink=0.70, label="Selected rows")
     fig.suptitle(
-        f"LHC25 G4list | both charges | post-WP | {100*same.mean():.1f}% remain in the same 3-D cell"
+        f"LHC25 G4list | both charges | pre-BDT | {100*same.mean():.1f}% remain in the same 3-D cell"
     )
     fig.savefig(o / "gen_reco_migration.pdf")
     plt.close(fig)

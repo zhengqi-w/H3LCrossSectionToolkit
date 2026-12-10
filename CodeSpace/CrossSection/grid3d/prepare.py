@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 import uproot
 
+from ..convention import SCHEMA
 from ..geometry import EXTRA
 from .layout import cells, digest, inputs, save
 
@@ -194,7 +195,7 @@ def prepare(cfg, layout, source=None):
         split(cfg, layout, rows)
     save(
         layout.pre / "run.json",
-        dict(schema="rad_pt_ct/1", config=cfg, sources=stamps, cells=rows),
+        dict(schema=SCHEMA, config=cfg, sources=stamps, cells=rows),
     )
     print(
         f"3-D grid: {len(rows)}, with both training classes: {sum(c['eligible'] for c in rows)}",

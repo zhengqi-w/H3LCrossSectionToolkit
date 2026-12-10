@@ -356,7 +356,7 @@ def transfers(prod, end, estimator, frozen=None, drop=None):
     return train, test, raw, slopes, frozen
 
 
-def independent_response(base, active, tau, ct_split):
+def independent_response(base, active, tau, ct_split, reco_only=False):
     """Recover truth bins for ordered post-WP ct records without rerunning a BDT."""
     import uproot
     from scipy.sparse import csr_matrix
@@ -366,18 +366,26 @@ def independent_response(base, active, tau, ct_split):
     pt_edges, r_edges = [1,2,3,4,5,6,8,10], [0,1.8,3,5,10,20,120]
     for i, row in enumerate(active):
         key = row["key"]
-        with np.load(base/"preparation/Records"/(key+".npz")) as rec:
-            ct = rec["ct"]
+        fields = ["fGenCt","fGenPt","fGenDecRad"]
+        flags = ["fIsReco","fIsTwoBodyDecay","fIsSurvEvSel","fIsRecoMCCollision"]
         with uproot.open(base/"preparation/SnapshotsData"/("mc_"+key+".root")) as f:
-            a = f["O2mchypcands"].arrays(["fGenCt","fGenPt","fGenDecRad"],library="np")
-        order = np.argsort(a["fGenCt"])
-        x = a["fGenCt"][order]
-        lo, hi = np.searchsorted(x,ct), np.searchsorted(x,ct,side="right")
-        require((lo < hi).all(), "post-WP record missing from "+key)
-        for l,h in zip(lo[hi-lo>1], hi[hi-lo>1]):
-            require(all(np.ptp(a[k][order[l:h]]) == 0 for k in ("fGenPt","fGenDecRad")),
-                    "ambiguous post-WP truth-bin match: "+key)
-        signed_pt, rad = (a[k][order[lo]] for k in ("fGenPt","fGenDecRad"))
+            a = f["O2mchypcands"].arrays(fields + (flags+["fMassH3L"] if reco_only else []),library="np")
+        if reco_only:
+            idx = np.logical_and.reduce([a[k].astype(bool) for k in flags])
+            idx &= (a["fMassH3L"] >= 2.96) & (a["fMassH3L"] <= 3.04)
+            ct = a["fGenCt"][idx].astype(float)
+        else:
+            with np.load(base/"preparation/Records"/(key+".npz")) as rec:
+                ct = rec["ct"]
+            order = np.argsort(a["fGenCt"])
+            x = a["fGenCt"][order]
+            lo, hi = np.searchsorted(x,ct), np.searchsorted(x,ct,side="right")
+            require((lo < hi).all(), "post-WP record missing from "+key)
+            for l,h in zip(lo[hi-lo>1], hi[hi-lo>1]):
+                require(all(np.ptp(a[k][order[l:h]]) == 0 for k in ("fGenPt","fGenDecRad")),
+                        "ambiguous post-WP truth-bin match: "+key)
+            idx = order[lo]
+        signed_pt, rad = (a[k][idx] for k in ("fGenPt","fGenDecRad"))
         p = np.digitize(abs(signed_pt),pt_edges)-1
         r = np.digitize(rad,r_edges)-1
         require(((p>=0)&(p<7)&(r>=0)&(r<6)).all(), "unsupported selected row: "+key)
@@ -555,9 +563,12 @@ def direct(base, templates, directory, estimator="direct"):
                     "changed source yield")
     active = [a for a in rows if a["status"] == "accepted"]
     ids = np.array([int(a["cell_id"]) for a in active])
-    post = np.array([int(float(a["post_mc"])) for a in active])
     factors = np.arange(1,33)/4
     summary = read_json(directory / "summary.json")
+    reco_only = summary.get("convention") == "reco_mc_no_bdt__data_over_wp_eff"
+    require(reco_only or "convention" not in summary, "Unknown response convention")
+    post = np.array([int(float(a["pre_mc" if reco_only else "post_mc"])) for a in active])
+    eff = np.array([float(a["wp_eff"]) for a in active])
     require(summary["estimator"] == estimator, "unexpected estimator in summary")
     require(summary.get("truth_grid","coarse") == "coarse" and summary.get("inner_zero",False) is False,
             "coarse scan cannot apply a material inner pin")
@@ -622,6 +633,11 @@ def direct(base, templates, directory, estimator="direct"):
             for k in ("raw","raw_err"):
                 require(arc[k].shape == ids.shape and np.allclose(arc[k],nom[k],rtol=1e-12,atol=0),
                         "changed fit inputs: "+k)
+            if reco_only:
+                require(str(arc["convention"]) == summary["convention"], "Mixed response conventions")
+                same(arc["wp_eff"], eff, "changed WP efficiency")
+                same(arc["fit_yield"], nom["raw"]/eff, "wrong Data efficiency correction")
+                same(arc["fit_yield_stat"], nom["raw_err"]/eff, "wrong fit statistics")
         require(float(d["tau_ref_ps"]) == T0, "folded reference lifetime")
         for key in ("radius_lo","radius_hi","ct_lo","ct_hi","pt_lo","pt_hi"):
             same(d[key],[float(row[key]) for row in active],"changed folded geometry: "+key)
@@ -629,7 +645,7 @@ def direct(base, templates, directory, estimator="direct"):
             require(z[k].shape == correct.shape and np.allclose(z[k],correct,equal_nan=True,
                     rtol=1e-10,atol=1e-12), "independent endpoint ratio mismatch: "+k)
         occ, outside = z["truth_occupancy"], z["outside"]
-        measured, fold = independent_response(base,active,t,cuts)
+        measured, fold = independent_response(base,active,t,cuts,reco_only)
         require(np.array_equal(measured,occ), "independent ordered response differs")
         require(occ.shape == (120,168) and np.all(occ >= 0) and outside.shape == (120,)
                 and np.all(outside >= 0) and np.array_equal(occ.sum(axis=1)+outside,post),
@@ -643,14 +659,14 @@ def direct(base, templates, directory, estimator="direct"):
         require(len(support) == len(f)*len(ids), "incomplete support table")
         for row, (k,l) in zip(support,np.ndindex(len(f),len(ids))):
             require(float(row["factor"]) == f[k] and int(row["cell_id"]) == ids[l]
-                    and int(row["post_mc"]) == post[l] and int(row["train_missing"]) == missing[0][k,l]
+                    and int(row["reco_mc" if reco_only else "post_mc"]) == post[l] and int(row["train_missing"]) == missing[0][k,l]
                     and int(row["holdout_missing"]) == missing[1][k,l], "misaligned support table")
         if any(x.any() for x in missing):
             raise Incomplete("unsupported response cells; no limit or 1x conclusion")
         reports["support"] = dict(cells=len(ids), factors=len(f), lifetimes=len(t),
                                   outside=int(outside.sum()), missing_train=int(missing[0].sum()),
                                   missing_holdout=int(missing[1].sum()))
-        mu, v, y, err, g = (d[k] for k in ("mu","var","raw","raw_err","group"))
+        mu, v, y, err, g = (d[k] for k in ("mu","var","fit_yield" if reco_only else "raw","fit_yield_stat" if reco_only else "raw_err","group"))
         require(mu.shape == v.shape == (len(t),32,120) and np.isfinite(mu).all() and (mu > 0).all()
                 and np.isfinite(v).all() and (v > 0).all() and np.array_equal(mu[i,j],post)
                 and np.array_equal(v[i,j],post), "non-unit folded 1x M or sumw2")
@@ -750,7 +766,7 @@ def direct(base, templates, directory, estimator="direct"):
         data_chi = z["chi2"]
         require(data_chi.shape == (len(t),len(f)) and np.isfinite(data_chi).all()
                 and (data_chi >= 0).all() and np.isclose(data_chi[i,j],data_ref,rtol=1e-8,atol=1e-8)
-                and np.isclose(nom["chi2"][i,anchor(nom["fraction"],1.)],data_ref,rtol=1e-8),
+                and (reco_only or np.isclose(nom["chi2"][i,anchor(nom["fraction"],1.)],data_ref,rtol=1e-8)),
                 "absolute fixed-point chi2 differs from nominal")
         rebuilt = whole_surface(ref_mu,ref_var,y,err,g)
         same(data_chi,rebuilt,"observed whole surface differs (best blinded)")

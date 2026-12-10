@@ -18,7 +18,7 @@ NEAR = (.25, .5, .75, 1., 1.25, 1.5)
 
 def load_run(path):
     with np.load(path/"folded.npz", allow_pickle=False) as fold:
-        a = {k:fold[k] for k in ("factors","tau_ps","tau_ref_ps","cell_id","group","raw_err","asimov_1x",
+        a = {k:fold[k] for k in ("factors","tau_ps","tau_ref_ps","cell_id","group","fit_yield_stat","asimov_1x",
                                  "pt_lo","pt_hi","radius_lo","radius_hi","ct_lo","ct_hi","mu","var")}
     with np.load(path/"scan.npz", allow_pickle=False) as fit:
         require(np.array_equal(fit["cell_id"],a["cell_id"]) and np.array_equal(fit["factors"],FACTORS),
@@ -28,7 +28,7 @@ def load_run(path):
 
 
 def assess(c, m):
-    for k in ("factors","tau_ps","tau_ref_ps","cell_id","group","raw_err","pt_lo","pt_hi",
+    for k in ("factors","tau_ps","tau_ref_ps","cell_id","group","fit_yield_stat","pt_lo","pt_hi",
               "radius_lo","radius_hi","ct_lo","ct_hi"):
         require(np.array_equal(c[k],m[k]),"Incompatible frozen "+k)
     require(np.array_equal(c["factors"],FACTORS), "Not the discrete transport grid")
@@ -46,7 +46,7 @@ def assess(c, m):
             pseudo = truth["injected_y"][list(FACTORS).index(f)]
             pair = {}
             for i,(name,model) in enumerate(zip(names,models)):
-                z,_ = surface(model["mu"],model["var"],pseudo,c["raw_err"],c["group"])
+                z,_ = surface(model["mu"],model["var"],pseudo,c["fit_yield_stat"],c["group"])
                 rec = recovery(z,tau,t,f)
                 pair[name] = rec
                 if f in NEAR and rec["status"] == "complete" and len(rec["tied_best_f"]) == 1:
@@ -61,7 +61,7 @@ def assess(c, m):
     require(np.allclose(c["asimov_1x"][ok],m["asimov_1x"][ok],rtol=1e-10,atol=1e-10),
             "Mismatch of common nominal Asimov")
     ev = np.where(ok,c["asimov_1x"],np.nan)
-    expected = {k:numbers(contrast(surface(a["mu"],a["var"],ev,c["raw_err"],c["group"])[0]))
+    expected = {k:numbers(contrast(surface(a["mu"],a["var"],ev,c["fit_yield_stat"],c["group"])[0]))
                 for k,a in zip(names,models)}
     expected["material_minus_coarse_jk_se"] = numbers(jackknife(
         m["expected_profile_minus_1x_jk"] - c["expected_profile_minus_1x_jk"]))

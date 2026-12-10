@@ -21,7 +21,9 @@ bash run_direct_lhc25.sh material
 ```
 
 Each command requires fresh per-variant output names under
-`$H3L_ANALYSIS_HOME/Work/CrossSection25DirectTemplates` (override with `DIRECT_OUT`).
+`$H3L_ANALYSIS_HOME/Work/CrossSection25DirectRecoOnly` (override with `DIRECT_OUT`). To reuse existing truth-only tables without rebuilding them,
+set `DIRECT_TEMPLATE_DIR` to the directory containing `coarse.npz` and `material.npz`.
+`DIRECT_BASE` can point to a validated LHC25 both v2 run or the pinned v1 source of mass fits.
 The frozen training, mass fits and input AO2Ds are not modified. The PDF distinguishes
 the observed fit, transport holdouts, 1x expected sensitivity and the effect of
 keeping relative radial yields. Do not interpret the 1x Asimov center as a Data result.
@@ -75,7 +77,7 @@ and uncertainties, and successful score replay enter the scan. Other yields are 
 
 ## Forward model
 
-The observable is the mass-fit raw signal in cell i. The 1x G4list response uses reconstructed two-body candidates with surviving event selection and reconstructed MC collision, the same reco cell, native preselection, calibrated features, native mass-fit range and actual model score above that cell's threshold. A sample of stored **data** scores is replayed to check the score convention. Only generated variables enter the physics variation; migrations into reconstructed cells remain in the MC sample.
+Data still pass the cell-specific BDT working point before the DSCB fit. The scan observable is that cell's fitted yield divided by its saved WP signal efficiency. The 1x G4list response uses reconstructed two-body candidates with surviving event selection and reconstructed MC collision, the same reco cell, common preselection and mass-fit range, **without a BDT cut**. A sample of stored **data** scores is replayed to check the score convention. Only generated variables enter the physics variation; migrations into reconstructed cells remain in the MC sample.
 
 For period p, let E_p be the selected 0-90% events from its AnalysisResults histogram, and G_p the number of generated two-body MC rows with 2 <= |gen pT| < 8 and |gen y| < 1 (no reco or radial requirement). Reweighting was by subsampling the input AO2D. The period weight is w_p = (E_p / sum E) / G_p. This is not the training-candidate balancing weight. G_p normalizes the sample, not a cut at the reconstructed pT boundaries: migration is retained.
 
@@ -84,11 +86,11 @@ For each selected MC row k, H_k is the integrated 1x HyperDir absorption hazard 
 ```text
 u_k(f,tau) = w_p exp[-(f-1) H_k - (1/tau-1/tau0) L_k/c]
 M_i = sum_{k in reco cell i} u_k         V_i = sum u_k^2
-chi2(f,tau) = min_{A_g>0} sum_i (Nraw_i - A_g M_i)^2 /
-                                    (stat_i^2 + A_g^2 V_i)
+y_i = Nraw_i / wp_eff_i                  s_i = stat_i / wp_eff_i
+chi2(f,tau) = min_{A_g>0} sum_i (y_i - A_g M_i)^2 / (s_i^2 + A_g^2 V_i)
 ```
 
-The omitted common tau0/tau factor is absorbed by the fitted amplitudes. Each A_g is shared across **all R and ct** in its reco pT group. Reported WP efficiency is a QA quantity: the predicted sample already passed the WP, so do **not** divide the data by that efficiency as well. The native downstream corrected ct spectra, including any independently configured absorption factor, are not inputs to this scan.
+The omitted common tau0/tau factor is absorbed by the fitted amplitudes. Each A_g is shared across **all R and ct** in its reco pT group. Use the frozen per-cell `wp_eff`, not the replayed MC pass fraction or a global average. It is held fixed: its calibration uncertainty is not included in the quoted mass-fit statistical error. Scan archives preserve the unmodified `raw` and `raw_err`; `fit_yield` and `fit_yield_stat` are the actual likelihood inputs. New productions use schema `rad_pt_ct/2`. A v1 run can be verified read-only, but cannot be resumed with its post-WP response cache. The dedicated LHC25 direct scan can reuse its frozen fits and recompute reco rows in a fresh output. The native downstream corrected ct spectra, including any independently configured absorption factor, are not inputs to this scan.
 
 `both` is a pooled charge fit with MC charge composition and one amplitude per reco pT. For a common multiplier/lifetime with **independent normalization for each charge and pT**, run the disjoint matter and antimatter modes, then `python combine_charges.py /work/matter /work/antimatter --output /work/common`. It adds the two unshifted chi-square surfaces at the same f and tau, not two separately minimized profile curves. Never combine a pooled sample with either subset.
 

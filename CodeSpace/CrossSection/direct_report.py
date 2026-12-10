@@ -35,7 +35,7 @@ def render(scan,name):
     f0=int(np.flatnonzero(f==1)[0]);t0=float(data["tau_ref_ps"]);k0=int(np.flatnonzero(tau==t0)[0])
     d=z-z.min();ie,je=np.unravel_index(np.argmin(d),d.shape)
     green="#007b66";blue="#46699b";ochre="#bc6822"
-    profiles=expected_test(data["mu"],data["var"],data["asimov_1x"],data["raw_err"],data["group"],data["radius_lo"])
+    profiles=expected_test(data["mu"],data["var"],data["asimov_1x"],data["fit_yield_stat"],data["group"],data["radius_lo"])
     if not np.allclose(profiles[0],ze.min(axis=0)-ze.min(),atol=1e-6):
         raise ValueError("Nominal normalization test does not reproduce the saved expected profile")
     rows=data["mu"][k0]
@@ -99,9 +99,9 @@ def render(scan,name):
         j1=int(np.argmin(z[:,f0]))
         def pulls(k,j):
             m,v=data["mu"][k,j],data["var"][k,j]
-            zz,pred=profile(m[None,:],v[None,:],data["raw"],data["raw_err"],groups)
+            zz,pred=profile(m[None,:],v[None,:],data["fit_yield"],data["fit_yield_stat"],groups)
             scale=pred[0]/m
-            pull=(data["raw"]-pred[0])/np.sqrt(data["raw_err"]**2+scale**2*v)
+            pull=(data["fit_yield"]-pred[0])/np.sqrt(data["fit_yield_stat"]**2+scale**2*v)
             np.testing.assert_allclose(pull@pull,z[k,j],rtol=1e-8,atol=1e-8)
             return pull
         p1,pbest=pulls(j1,f0),pulls(ie,je)
@@ -124,7 +124,7 @@ def render(scan,name):
         fig.suptitle(f"What drives the observed profile? | {name}")
         pdf.savefig(fig);plt.close(fig)
     save(scan/"radial_yield_information.json",dict(factors=f.tolist(),pt_norm=profiles[0].tolist(),
-         pt_radius_norm=profiles[1].tolist(),inclusion="same 120 QA cells, same 1x Asimov and mass errors, tau profiled",
+         pt_radius_norm=profiles[1].tolist(),inclusion="same accepted QA cells, same 1x Asimov and WP-corrected mass-fit errors, tau profiled",
          data_radius_intervals=rr.tolist(),data_chi2_1x_minus_best_by_radius=signed.tolist(),
          data_tau_at_1x_ps=float(tau[j1]),data_chi2_1x_minus_best=float(signed.sum()),
          interpretation="Conditional on fixed transport templates; per-R normalization removes radial yield differences."))

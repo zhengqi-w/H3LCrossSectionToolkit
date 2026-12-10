@@ -3,6 +3,8 @@ import argparse
 import json
 from pathlib import Path
 
+from CodeSpace.CrossSection.convention import CONVENTION
+
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -15,9 +17,13 @@ def combine(work,output):
         conf=json.loads((base/'preparation/run.json').read_text())['config']
         scan_dir=base/'work/Scan'
         meta=json.loads((scan_dir/'summary.json').read_text())
+        if meta.get("convention") != CONVENTION:
+            raise ValueError("Both charge scans must use reco-only MC and WP-corrected Data")
         charges.append(meta['charge'])
         stats.append((conf['scan'],conf['datasets'],meta['periods'],meta['events'],meta['generated']))
         with np.load(scan_dir/'scan.npz') as a:
+            if str(a.get("convention")) != CONVENTION:
+                raise ValueError("Charge scan archive convention disagrees with summary")
             scans.append({k:a[k] for k in ('tau_ps','fraction','chi2','asimov')})
     if sorted(charges)!=['antimatter','matter'] or stats[0]!=stats[1]: raise ValueError('Expected matched periods, input calibration and disjoint charge runs')
     a,b=scans
@@ -25,7 +31,7 @@ def combine(work,output):
     if not np.array_equal(f,b['fraction']) or not np.array_equal(t,b['tau_ps']): raise ValueError('Incompatible parameter grids')
     z=a['chi2']+b['chi2']; ideal=a['asimov']+b['asimov']
     output.mkdir(parents=True,exist_ok=True)
-    np.savez_compressed(output/'joint_charges.npz',fraction=f,tau_ps=t,chi2=z,asimov=ideal)
+    np.savez_compressed(output/'joint_charges.npz',fraction=f,tau_ps=t,chi2=z,asimov=ideal,convention=CONVENTION)
     i,j=np.unravel_index(z.argmin(),z.shape)
     fig,ax=plt.subplots(1,2,figsize=(10,4.4),layout='constrained')
     for name,s in zip(charges+[ 'Joint'],[a['chi2'],b['chi2'],z]):

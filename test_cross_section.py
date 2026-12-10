@@ -16,6 +16,31 @@ from CodeSpace.CrossSection.grid3d.prepare import count
 
 
 class WorkflowTest(unittest.TestCase):
+    def test_reco_response_is_independent_of_classifier(self):
+        from unittest.mock import patch
+        import pandas as pd
+        from CodeSpace.CrossSection.grid3d.extraction import reco_mc
+        from CodeSpace.CrossSection.geometry import FLAGS
+        flags = {k:[True]*5 for k in FLAGS}
+        flags["fIsReco"][-1] = False
+        data = pd.DataFrame(dict(flags, fMassH3L=[2.96, 3.0, 3.04, 3.1, 3.0],
+                                 model_output=[-100., 0., 100., 100., 100.]))
+        c = dict(key="test")
+        cfg = {"mass":{"mass_min":2.96,"mass_max":3.04}}
+        with patch("CodeSpace.CrossSection.grid3d.extraction.frame",return_value=data):
+            selected = reco_mc(Layout("/unused"), c, cfg)
+        self.assertEqual(selected.index.tolist(), [0,1,2])
+
+    def test_fixed_wp_correction_in_each_cell(self):
+        from CodeSpace.CrossSection.convention import fit_inputs
+        y = np.array([8.,9.,5.]); e = np.array([2.,3.,1.]); eff = np.array([.5,.75,1.])
+        m = np.array([[[14.,11.,4.]]]); v = m.copy(); group = np.zeros(3)
+        obs, stat = fit_inputs(y,e,eff)
+        np.testing.assert_allclose(obs,[16.,12.,5.])
+        np.testing.assert_allclose(profile(m,v,obs,stat,group)[0], profile(m*eff,v*eff**2,y,e,group)[0])
+        for invalid in (np.array([.8,0.,.6]), np.array([.8,np.nan,.6]), np.array([1.01,.8,.6])):
+            with self.assertRaises(ValueError): fit_inputs(y,e,invalid)
+
     def test_3d_identity_and_charge(self):
         os.environ.setdefault('HYPER_INPUTS','/inputs')
         os.environ.setdefault('CROSS_SECTION_HAZARD','/calibration/hazard.npz')

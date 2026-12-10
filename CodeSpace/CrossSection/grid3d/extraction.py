@@ -9,6 +9,7 @@ import pandas as pd
 import uproot
 
 from ..geometry import FLAGS
+from ..convention import CONVENTION
 from ..likelihood import M, exposure
 from .layout import CODE, digest, save
 from .prepare import TREES
@@ -174,34 +175,28 @@ def measure(layout, c, cfg, R, wp):
     )
 
 
-def post_wp_mc(layout, c, cfg, wp, *, replay_data=True):
-    """Apply this reconstructed cell's frozen model and threshold to its MC rows."""
-    from hipe4ml.model_handler import ModelHandler
-
-    path = layout.models / f"Model_BDT_{c['key']}.pkl"
-    mdl = ModelHandler()
-    mdl.load_model_handler(str(path))
-    if replay_data:
-        d = frame(layout.sample(c, "data"), "data").iloc[:300]
-        if not np.allclose(
-            mdl.predict(d, output_margin=True), d.model_output, atol=1e-5
-        ):
-            raise ValueError("Data score replay mismatch")
+def reco_mc(layout, c, cfg):
+    """All reconstructed two-body signal after shared cuts, before any classifier."""
     m = frame(layout.sample(c, "mc"), "mc")
     p = cfg["mass"]
     m = m.loc[
         m[FLAGS].astype(bool).all(axis=1)
         & m.fMassH3L.between(p["mass_min"], p["mass_max"])
     ]
-    pre = len(m)
-    m = m.loc[mdl.predict(m, output_margin=True) > wp["score"]]
     if m.empty:
-        raise ValueError("Empty post-WP response")
-    return m, pre, digest(path)
+        raise ValueError("Empty reconstructed response")
+    return m
 
 
-def response(layout, c, cfg, wp):
-    m, pre, model_sha = post_wp_mc(layout, c, cfg, wp)
+def response(layout, c, cfg):
+    from hipe4ml.model_handler import ModelHandler
+    path = layout.models / f"Model_BDT_{c['key']}.pkl"
+    mdl = ModelHandler()
+    mdl.load_model_handler(str(path))
+    d = frame(layout.sample(c, "data"), "data").iloc[:300]
+    if not np.allclose(mdl.predict(d, output_margin=True), d.model_output, atol=1e-5):
+        raise ValueError("Data score replay mismatch")
+    m = reco_mc(layout, c, cfg)
     s = cfg["scan"]
     q = (m.fGenPt.to_numpy() < 0).astype(int)
     pt, eta, r, ct = [
@@ -224,7 +219,5 @@ def response(layout, c, cfg, wp):
         raise ValueError("Unknown MC period")
     with np.load(s["hazard"]) as h:
         optical = exposure(h, q, pt, eta, r)
-    np.savez_compressed(layout.transport(c), ct=ct, h=optical, period=period)
-    return dict(
-        pre_mc=pre, post_mc=len(m), replay_eff=len(m) / pre, model_sha256=model_sha
-    )
+    np.savez_compressed(layout.transport(c), ct=ct, h=optical, period=period, convention=CONVENTION)
+    return dict(pre_mc=len(m), convention=CONVENTION, model_sha256=digest(path))

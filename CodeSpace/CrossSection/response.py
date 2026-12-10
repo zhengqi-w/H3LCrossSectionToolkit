@@ -87,17 +87,10 @@ def load_rows(cfg,base,maps,mix,out):
                 if not ((m.fDecRad>rl)&(m.fDecRad<rh)&(m.fPt>pl)&(m.fPt<ph)&(m.fCt>cl)&(m.fCt<ch)).all():
                     raise ValueError(f"Native snapshot escaped 3D cell: {label}")
                 if charge!='both' and not (m.fIsMatter.astype(bool)==(charge=='matter')).all(): raise ValueError("Charge mismatch")
-                prep=native['preprocess']['bdt']
-                if not prep.get('use_calibrated_tpc_nsigma',False) and 'fNSigmaHe' in handler.get_training_columns():
-                    sl,sh=prep.get('side_band_edges',[2.95,3.02])
-                    shift=m.loc[(m.fMassH3L>sl)&(m.fMassH3L<sh),'fNSigmaHe'].mean()
-                    if not np.isfinite(shift): raise ValueError("Undefined native MC PID mean shift")
-                    m['fNSigmaHe']-=shift
                 selected = m[FLAGS].astype(bool).all(axis=1) & m.fMassH3L.between(mass['mass_min'],mass['mass_max'])
                 pre = int(selected.sum())
                 m = m.loc[selected].copy()
-                m = m.loc[handler.predict(m,output_margin=True)>cut]
-                if m.empty: raise ValueError(f"Zero post-WP MC: {ir} {label}")
+                if m.empty: raise ValueError(f"Zero selected reco MC: {ir} {label}")
                 period = m.fPeriodIndex.to_numpy(int) if 'fPeriodIndex' in m else np.zeros(len(m),dtype=int)
                 if ('fPeriodIndex' not in m and len(mix)>1) or not np.all((period>=0)&(period<len(mix))): raise ValueError("Missing/invalid MC period labels")
                 pt,eta,r,ct = [m[x].to_numpy(float) for x in ('fAbsGenPt','fGenEta','fGenDecRad','fGenCt')]
@@ -115,15 +108,16 @@ def load_rows(cfg,base,maps,mix,out):
                 if not pdf.is_file() or pdf.stat().st_size<1000: raise ValueError(f"Missing fit PDF {pdf}")
                 meta.append(dict(shard=shard.name,label=label,radius_lo=rl,radius_hi=rh,pt_lo=pl,pt_hi=ph,ct_lo=cl,ct_hi=ch,group=groups.index((pl,ph)),
                     raw=fit.raw,raw_err=fit.raw_err,chi2_ndf=fit.chi2_ndf,significance=fit.significance,
-                    score=cut,wp_eff=eff,post_data=selected_data,sideband_replayed=int(sideband_count),signal_window_replayed=signal_count,pre_mc=pre,post_mc=len(m),replay_eff=len(m)/pre,model_sha256=sha(model),
+                    score=cut,wp_eff=eff,post_data=selected_data,sideband_replayed=int(sideband_count),signal_window_replayed=signal_count,pre_mc=pre,model_sha256=sha(model),
                     data_fit_reliable=fitdiag.get('data',{}).get('reliable'),mc_fit_reliable=fitdiag.get('mc',{}).get('reliable'),
-                    post_mc_by_period=json.dumps(np.bincount(period,minlength=len(mix)).tolist())))
+                    reco_mc_by_period=json.dumps(np.bincount(period,minlength=len(mix)).tolist())))
         rootfile.Close()
     return pd.DataFrame(meta),rows
 
 
 def run_scan(cfg,base):
-    out=base/'joint_scan'
+    out=base/'joint_scan_reco_only'
+    out.mkdir(exist_ok=False)
     (out/'mass_fits').mkdir(parents=True,exist_ok=True)
     s=cfg['scan']
     mix,info=mix_weights(cfg)

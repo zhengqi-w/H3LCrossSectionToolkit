@@ -14,6 +14,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from ..convention import CONVENTION, SCHEMA
 from ..likelihood import mix_weights, write_scan
 from ..coverage import status_plot
 from .layout import CODE, Layout, cells, digest, inputs, save, settings
@@ -39,7 +40,7 @@ def extract(layout, c, cfg):
         stage = "mass_fit"
         fit = measure(layout, c, cfg, root, entry)
         stage = "response"
-        entry.update(response(layout, c, cfg, entry))
+        entry.update(response(layout, c, cfg))
         entry.update(fit, status="accepted")
     except Exception as e:
         if stage == "backend":
@@ -111,6 +112,9 @@ def scan(layout, run):
         e.update(in_scan=True, Nraw=row["raw"], Nraw_stat=row["raw_err"])
         fits.append(dict(c, **row, group=groups.index((c["pt_lo"], c["pt_hi"]))))
         with np.load(layout.transport(c)) as z:
+            if (row.get("convention") != CONVENTION or str(z.get("convention")) != CONVENTION
+                    or len(z["ct"]) != row["pre_mc"]):
+                raise ValueError(f"Incompatible response cache: {c['key']}")
             response.append((z["ct"], z["h"], mix[z["period"]]))
     df = pd.DataFrame(full)
     df.to_csv(layout.work / "grid_status.csv", index=False, na_rep="")
@@ -121,7 +125,7 @@ def scan(layout, run):
     if fitted.empty or len(fitted) <= fitted.group.nunique() + 2:
         raise ValueError("Insufficient fit-qualified cells for scan; coverage retained")
     info.update(
-        workflow="rad_pt_ct/1",
+        workflow=SCHEMA,
         total_planned=len(full),
         attempted=int(df.eligible.sum()),
         status_counts=df.status.value_counts().to_dict(),
@@ -179,6 +183,8 @@ def main(argv=None):
         print(json.dumps(validate(layout), indent=2))
         return
     run = layout.manifest()
+    if run["schema"] != SCHEMA:
+        raise ValueError("Legacy response is read-only. Prepare a fresh v2 run or use direct_scan with a new output.")
     cfg = run["config"]
     if inputs(cfg) != run["sources"]:
         raise ValueError("Changed AO2D or AnalysisResults")

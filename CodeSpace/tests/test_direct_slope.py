@@ -108,9 +108,11 @@ class DirectSlope(unittest.TestCase):
             root = Path(tmp)
             lay = Layout(root/"accepted")
             lay.work.mkdir(parents=True)
+            lay.pre.mkdir()
+            (lay.pre/"run.json").write_text("{}")
             g = pd.DataFrame(dict(cell_id=[10,12,14,16],status="accepted",Nraw=90.,Nraw_stat=6.,
                                   pt_lo=2.,pt_hi=3.,ct_lo=[1.,4.,4.,1.],ct_hi=[4.,10.,10.,4.],
-                                  radius_lo=[1.,1.,5.,5.],radius_hi=[2.,2.,8.,8.],post_mc=100))
+                                  radius_lo=[1.,1.,5.,5.],radius_hi=[2.,2.,8.,8.],pre_mc=100,wp_eff=.8))
             g.to_csv(lay.work/"grid_status.csv",index=False)
             src = root/"templates.npz"
             np.savez(src,pt=dt.PT,radius=dt.R,ct_split=dt.CT_SPLIT,schema=dt.SCHEMA,
