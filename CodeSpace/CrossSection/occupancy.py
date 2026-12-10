@@ -10,6 +10,33 @@ import yaml
 from .pipeline import make_native, planned_cells
 
 
+def plot_occupancy(base):
+    import numpy as np
+    import pandas as pd
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    from matplotlib.colors import LogNorm
+    data=pd.read_csv(base/'training_occupancy.csv')
+    groups=list(data.groupby(['pt_lo','pt_hi']))
+    fig,axs=plt.subplots(2,len(groups),figsize=(3*len(groups)+1,6),squeeze=False,layout='constrained')
+    for row,(key,title) in enumerate([('signal_window_mc','Reco MC signal window'),('sideband_data','Data sidebands')]):
+        vmax=max(2,data[key].max())
+        for col,((p0,p1),d) in enumerate(groups):
+            a=axs[row,col];cm=plt.get_cmap('viridis')
+            from matplotlib.collections import PatchCollection
+            from matplotlib.patches import Rectangle
+            boxes=[Rectangle((x.ct_lo,x.radius_lo),x.ct_hi-x.ct_lo,x.radius_hi-x.radius_lo) for x in d.itertuples()]
+            colors=PatchCollection(boxes,cmap=cm,norm=LogNorm(vmin=1,vmax=vmax),edgecolor='0.8',linewidth=.4)
+            colors.set_array(np.ma.masked_equal(d[key].to_numpy(),0));a.add_collection(colors);a.autoscale()
+            if row==0:a.set_title(f'{p0:g} < pT < {p1:g} GeV/c')
+            if col==0:a.set_ylabel('Reco radius (cm)')
+            if row==1:a.set_xlabel('Reco ct (cm)')
+        fig.colorbar(colors,ax=list(axs[row]),label=title+' candidates')
+    fig.suptitle('Training support before BDT selection | white cells have zero candidates')
+    fig.savefig(base/'training_occupancy.pdf');plt.close(fig)
+
+
 def audit(cfg,base,root):
     os.environ.update(H3L_TOOLKIT_ROOT=str(root),H3L_WORK_ROOT=str(base/'occupancy'))
     sys.path.insert(0,str(root/'src/python'))
@@ -73,5 +100,6 @@ def audit(cfg,base,root):
     summary=dict(cells=len(rows),empty_signal=sum(s==0 for b,s in totals),empty_background=sum(b==0 for b,s in totals),
                  missing_class=sum(not(b and s) for b,s in totals))
     (base/'training_occupancy.json').write_text(json.dumps(summary,indent=2))
+    plot_occupancy(base)
     print(json.dumps(summary),flush=True)
     return summary

@@ -169,6 +169,11 @@ def main():
     manifest=base/"cross_section_config.json"
     if manifest.exists() and json.loads(manifest.read_text())!=cfg: raise ValueError("Use a new --work for changed settings")
     manifest.write_text(json.dumps(cfg,indent=2))
+    occupancy=base/'training_occupancy.json'
+    if args.action in ('fit','run') and occupancy.exists():
+        missing=json.loads(occupancy.read_text())['missing_class']
+        if missing:
+            raise ValueError(f'{missing} configured cells lack a training class. No fallback models; see training_occupancy.csv')
     grid=list(planned_cells(cfg))
     with (base/'grid_manifest.csv').open('w') as f:
         writer=csv.DictWriter(f,fieldnames=list(grid[0]))
