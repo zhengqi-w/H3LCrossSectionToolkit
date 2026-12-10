@@ -148,7 +148,7 @@ def checked(cmd,env,path):
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("action",choices=["plan","run","scan","audit"])
+    ap.add_argument("action",choices=["plan","fit","extract","run","scan","audit"])
     ap.add_argument("config",type=Path)
     ap.add_argument("--work",type=Path,required=True)
     ap.add_argument("--toolkit",type=Path,default=Path(__file__).resolve().parents[1],
@@ -161,7 +161,7 @@ def main():
     toolkit_cli=root/"scripts/runtime/h3l.py"
     if not toolkit_cli.is_file(): raise FileNotFoundError(toolkit_cli)
     cfg=load_config(args.config,args.charge,args.periods)
-    if sha(cfg["scan"]["hazard"])!=cfg["scan"]["hazard_sha256"]: raise ValueError("HyperDir hazard SHA mismatch")
+    if args.action in ('run','scan') and sha(cfg["scan"]["hazard"])!=cfg["scan"]["hazard_sha256"]: raise ValueError("HyperDir hazard SHA mismatch")
     for p in cfg["run"]["periods"]:
         for key in ("data_path","mc_path","analysisresults_path"):
             if not Path(cfg["datasets"][p][key]).is_file(): raise FileNotFoundError(cfg["datasets"][p][key])
@@ -183,23 +183,26 @@ def main():
         if native.exists() and body!=native.read_text(): raise ValueError(f"Changed backend config: {native}")
         native.write_text(body)
         cli=[sys.executable,str(toolkit_cli)]
-        if args.action in ("scan","audit"): continue
+        if args.action in ("scan","audit","extract"): continue
         done=shard/"production/manifest.json"
-        if args.action=="run" and done.exists():
+        if args.action in ("run","fit") and done.exists():
             state=json.loads(done.read_text())
             if state.get("exit_code")!=0 or state.get("dry_run") is not False: raise RuntimeError(f"Failed record: {done}; use a fresh work dir")
             continue
         checked(cli+["preflight",str(native),"--stage","all","--check-paths"],env,shard/"preflight.log")
         if not (shard/"dry").exists():
             checked(cli+["run",str(native),"--stage","all","--dry-run","--run-dir",str(shard/"dry")],env,shard/"dry.log")
-        if args.action=="run":
+        if args.action in ("run","fit"):
             checked(cli+["run",str(native),"--stage","all","--run-dir",str(shard/"production")],env,shard/"production.log")
     if args.action=="audit":
         from .occupancy import audit
         audit(cfg,base,root)
     elif args.action!="plan":
-        from .response import run_scan
-        run_scan(cfg,base)
+        from .yields import extract
+        extract(cfg,base)
+        if args.action in ("run","scan"):
+            from .response import run_scan
+            run_scan(cfg,base)
 
 
 if __name__=="__main__":

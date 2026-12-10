@@ -1,4 +1,6 @@
 import os
+import csv
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -8,6 +10,7 @@ import yaml
 
 from CodeSpace.CrossSection.pipeline import expand_grid, load_config, make_native, planned_cells
 from CodeSpace.CrossSection.response import axis, exposure, fold, profile, wp_table
+from CodeSpace.CrossSection.yields import extract
 
 
 class WorkflowTest(unittest.TestCase):
@@ -62,6 +65,22 @@ class WorkflowTest(unittest.TestCase):
         args=[np.array([0,1]),np.array([2,3]),np.array([.4,.5])]
         np.testing.assert_allclose(exposure(maps,*args,np.array([1.,2.25])),[0,.2])
         with self.assertRaises(ValueError): exposure(maps,*args,np.array([1.,3.1]))
+
+    def test_missing_fit_is_not_zero_signal(self):
+        cfg=dict(run=dict(charge='both'),grid=[dict(radius=[2,4],pt_bins=[2,4],ct_bins_by_pt=[[1,2,3]])])
+        with tempfile.TemporaryDirectory() as temp:
+            base=Path(temp);sh=base/'radius_00'
+            for sub in ['production','outputs','wp','models']: (sh/sub).mkdir(parents=True,exist_ok=True)
+            (sh/'production/manifest.json').write_text(json.dumps(dict(exit_code=0,dry_run=False)))
+            paths={key+'_dir':str(sh/sub) for key,sub in [('output','outputs'),('model','models'),('wp','wp')]}
+            (sh/'production/resolved_config.json').write_text(json.dumps(dict(common=dict(path=paths))))
+            (sh/'wp/WorkingPoint_test.txt').write_text('2 4 1 2 1.23 .75 8\n')
+            (sh/'models/Model_BDT_pt_2_4_ct_1_2.pkl').write_bytes(b'test')
+            (sh/'outputs/corrections_all.csv').write_text('label,raw,raw_err,chi2_ndf,significance\npt_2_4_ct_1_2,12,4,1.1,3\n')
+            with self.assertRaisesRegex(ValueError,'1 cells incomplete'): extract(cfg,base)
+            with (base/'grid_yields.csv').open() as f: a,b=csv.DictReader(f)
+            self.assertEqual(float(a['Nraw']),12)
+            self.assertEqual((b['status'],b['Nraw']),('incomplete',''))
 
 
 if __name__=='__main__': unittest.main()

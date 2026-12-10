@@ -33,6 +33,7 @@ Grid input forms:
 `configs/legacy174.csv` is the exact prior, charge-resolved adaptive layout: 87 matter and 87 antimatter rows. The charge layouts are not identical; it intentionally has no pooled `both` rows. `import_grid.py archive.npz template.yaml new_dir` can reproduce the table and two runnable charge-specific configurations. No pooling is performed by this toolkit.
 
 - `grid_manifest.csv`: all planned cells, including R bounds, shard and native label.
+- `grid_yields.csv`: one row per input cell with the model fingerprint, WP score/efficiency, DSCB raw signal and statistical error, or an explicit incomplete status. Use `fit` to run the BDT/WP/RooFit stages without scanning; use `extract` to rebuild this table without retraining or opening the hazard map.
 - `radius_*/`: resolved native configuration, immutable native stage records, snapshots, trained models, score-efficiency QA, ROOT WP scan, RooFit canvases and primary signal-extraction outputs. A cell is identified by **shard + label**, not label alone.
 - `joint_scan/mass_fits/`: one native fitted mass canvas per 3D cell, with R in its filename.
 - `joint_scan/cells.csv`: exact edges, model digest, score threshold, nominal and replay BDT efficiencies, data counts after WP, fitted raw yield/error, signal significance, fit chi-square, available native fit-quality flags, and MC counts by period.
